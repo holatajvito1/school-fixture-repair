@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>School Fixture Repair Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*
+VOICE: a maintenance control console, confident and precise, never playful.
+IDEA: the page behaves like a facility monitoring screen: a blueprint grid, glass instrument panels, glowing readouts.
+PICTURE: the opening section pairs a large symptom search with a live readout panel; each fixture card carries a line icon.
+COLOUR and TYPE: forest-night ground, neon green for action, brass for labels and readouts; Oxanium display, Plex Sans text, Plex Mono data.
+LAYOUT: sticky glass bar, hero console, card grids and glass tables below; stacks to one column on phones.
+Deliberately one dark look in every theme (a named mood): color-scheme dark everywhere.
+*/
+:root{
+  color-scheme:dark;
+  --bg:#050b08; --bg2:#0a1510;
+  --surface:rgba(15,27,20,.74); --solid:#0f1b14; --sunk:rgba(255,255,255,.035);
+  --line:rgba(140,220,170,.14); --line2:rgba(140,220,170,.30);
+  --fg:#e4eee7; --muted:#8fa696;
+  --accent:#3fe08b; --accent-ink:#03140a; --accent-soft:rgba(63,224,139,.11); --glow:rgba(63,224,139,.38);
+  --brass:#e7b75c; --brass-soft:rgba(231,183,92,.11); --brass-glow:rgba(231,183,92,.40);
+  --warn:#ff9c55; --warn-soft:rgba(255,156,85,.12);
+  --basic:#7fe3a5; --basic-soft:rgba(127,227,165,.12);
+  --cust:#7fcaff; --cust-soft:rgba(127,202,255,.12);
+  --pro:#ff7e6c; --pro-soft:rgba(255,126,108,.13);
+  --head:rgba(6,13,9,.78);
+  --f-head:"Oxanium","Eurostile","Bank Gothic","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:14px;
+}
+:root[data-theme="light"],:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.55;overflow-x:clip;-webkit-tap-highlight-color:transparent;position:relative;z-index:0}
+/* one fixed backdrop layer (glows + blueprint grid); iPhone Safari ignores background-attachment:fixed, so it lives here */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1100px 560px at 8% -8%,rgba(63,224,139,.11),transparent 62%),radial-gradient(900px 520px at 104% 2%,rgba(231,183,92,.09),transparent 60%),linear-gradient(rgba(140,220,170,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,220,170,.055) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--head);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(231,183,92,.25),0 10px 30px rgba(0,0,0,.35);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;margin-right:auto}
+.logo{width:40px;height:40px;flex:none;color:var(--accent);filter:drop-shadow(0 0 8px var(--glow))}
+.brand div{display:flex;flex-direction:column;min-width:0}
+.brand h1{font:700 21px/1.1 var(--f-head);margin:0;letter-spacing:.02em}
+.brand span{font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;gap:2px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:4px;border-radius:12px}
+nav.tabs button{font:600 14px var(--f-head);letter-spacing:.03em;border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px;cursor:pointer;position:relative;transition:color .15s,background .15s}
+nav.tabs button:hover{color:var(--fg);background:rgba(255,255,255,.04)}
+nav.tabs button[aria-selected="true"]{color:var(--accent-ink);background:var(--accent);box-shadow:0 0 18px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+main .wrap{padding-block:26px 56px;display:flex;flex-direction:column;gap:26px}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search input,.search select{font:inherit;font-size:16px;color:var(--fg);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;min-height:44px}
+.search input{flex:1 1 280px;min-width:0}
+.search select{flex:1 1 180px;min-width:0;max-width:100%;text-overflow:ellipsis}
+.search input:focus,.search select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 22px rgba(63,224,139,.18);outline:none}
+.hint{color:var(--muted);font-size:14px;margin:0;max-width:80ch}
+h2.sec{display:flex;align-items:center;gap:12px;font:600 17px var(--f-head);letter-spacing:.02em;color:var(--brass);margin:0 0 12px;text-shadow:0 0 14px rgba(231,183,92,.35)}
+h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(231,183,92,.45),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+/* panels: solid tinted glass (no per-panel blur, which makes iPhone Safari stutter) */
+.card,.fact,.prob,.tbl,.hit,.stat,.empty,.hud{background:linear-gradient(180deg,rgba(20,36,27,.92),rgba(13,24,18,.92));border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 24px rgba(0,0,0,.25)}
+.card{position:relative;padding:18px 18px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 140px at 0% 0%,rgba(63,224,139,.10),transparent 70%);pointer-events:none}
+@media (hover:hover){.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 0 0 1px rgba(63,224,139,.25),0 14px 36px rgba(0,0,0,.35),0 0 30px rgba(63,224,139,.14)}}
+.card:active{border-color:var(--accent);box-shadow:0 0 24px rgba(63,224,139,.22)}
+.hit:active,.qchip:active,.btn:active,.qbtn:active{border-color:var(--accent)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(63,224,139,.28);box-shadow:0 0 18px rgba(63,224,139,.18)}
+.ico svg{width:26px;height:26px}
+.card h3{font:600 18.5px/1.2 var(--f-head);margin:2px 0 0;letter-spacing:.01em}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font:500 12.5px var(--f-mono);color:var(--brass);margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.card .meta::after{content:"\2192";color:var(--accent);transition:transform .18s}
+@media (hover:hover){.card:hover .meta::after{transform:translateX(4px)}}
+.chip{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--f-body);letter-spacing:.02em;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.chip.basic{background:var(--basic-soft);color:var(--basic)}
+.chip.cust{background:var(--cust-soft);color:var(--cust)}
+.chip.pro{background:var(--pro-soft);color:var(--pro)}
+.chip.tag{background:var(--brass-soft);color:var(--brass)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--muted);align-items:center}
+.hits{display:flex;flex-direction:column;gap:8px}
+.hit{padding:12px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.hit:hover{border-color:var(--line2);box-shadow:0 0 22px rgba(63,224,139,.14)}
+.hit b{font-weight:600}
+.hit small{color:var(--muted)}
+/* hero console */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.hero-main{display:flex;flex-direction:column;gap:14px;justify-content:center;padding-block:8px}
+.hero-title{font:700 clamp(34px,5vw,52px)/1.04 var(--f-head);margin:0;letter-spacing:.01em;text-wrap:balance;background:linear-gradient(90deg,#f1f7f3 0%,#bff3d4 55%,var(--brass) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin:0;color:var(--muted);font-size:16.5px;max-width:56ch}
+.cmd{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.42);border:1px solid var(--line2);border-radius:14px;padding:6px 8px 6px 16px;box-shadow:0 0 0 1px rgba(63,224,139,.06),0 0 40px rgba(63,224,139,.10);transition:box-shadow .2s,border-color .2s}
+.cmd:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 46px rgba(63,224,139,.26)}
+.cmd svg{width:22px;height:22px;color:var(--accent);flex:none}
+.cmd input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--fg);background:transparent;border:0;padding:12px 4px;outline:none}
+.cmd input::placeholder{color:#6d8576}
+.cmd kbd{font:500 12px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px;white-space:nowrap}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.qchip{font:500 13.5px var(--f-body);color:var(--fg);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:7px 14px;min-height:36px;cursor:pointer;transition:border-color .15s,color .15s,box-shadow .15s}
+.qchip:hover,.qchip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px rgba(63,224,139,.2)}
+.hud{padding:16px 18px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
+.hud::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(63,224,139,.06) 50%,transparent);background-size:100% 220%;animation:scan 6s linear infinite;pointer-events:none;will-change:background-position}
+@media (max-width:600px){.hud::before{animation:none;display:none}}
+@keyframes scan{from{background-position:0 -120%}to{background-position:0 120%}}
+.hud h3{display:flex;align-items:center;gap:8px;font:600 14px var(--f-head);letter-spacing:.04em;color:var(--brass);margin:0 0 6px}
+.hud h3 i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.hrow span{color:var(--muted);font-size:14px}
+.hrow b{font:600 24px var(--f-head);font-variant-numeric:tabular-nums;color:var(--fg);text-shadow:0 0 16px rgba(63,224,139,.35);white-space:nowrap}
+.hrow b.alert{color:var(--warn);text-shadow:0 0 16px rgba(255,156,85,.4)}
+/* guide */
+.back{align-self:flex-start;font:600 14px var(--f-head);letter-spacing:.03em;color:var(--accent);background:none;border:0;padding:6px 0;cursor:pointer}
+.back:hover{text-shadow:0 0 12px var(--glow)}
+.ghead{display:flex;flex-direction:column;gap:10px}
+.ghead h2{font:700 clamp(30px,4.4vw,46px)/1.05 var(--f-head);margin:0;text-wrap:balance;letter-spacing:.01em}
+.ghead p{margin:0;max-width:68ch;color:var(--muted);font-size:16px}
+.ghead .chip{align-self:flex-start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.fact{padding:14px 16px;min-width:0}
+.fact h4{margin:0 0 6px;font:600 14px var(--f-head);letter-spacing:.03em;color:var(--brass)}
+.fact p,.fact ul{margin:0;font-size:14.5px}
+.fact ul{padding-left:18px}
+.safety{background:linear-gradient(90deg,var(--warn-soft),rgba(255,156,85,.04));color:var(--fg);border-radius:var(--r);padding:14px 18px;border:1px solid rgba(255,156,85,.35);box-shadow:0 0 26px rgba(255,156,85,.08)}
+.safety strong{color:var(--warn);font-family:var(--f-head);letter-spacing:.02em}
+.safety ul{margin:6px 0 0;padding-left:18px}
+.prob{overflow:hidden;transition:border-color .15s}
+.prob[open]{border-color:var(--line2)}
+.prob summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:52px}
+.prob summary::-webkit-details-marker{display:none}
+.prob summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1px solid rgba(231,183,92,.45);font:600 16px var(--f-mono);color:var(--brass);flex:none}
+.prob[open] summary::before{content:"\2212";background:var(--brass-soft);box-shadow:0 0 12px rgba(231,183,92,.25)}
+.prob summary h3{margin:0;font:600 16.5px var(--f-body);flex:1 1 220px;min-width:0}
+.pbody{padding:0 18px 18px 54px;display:grid;gap:14px}
+.pbody h5{margin:0 0 4px;font:600 13px var(--f-head);letter-spacing:.03em;color:var(--brass)}
+.pbody ol,.pbody ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.pbody ol li::marker{color:var(--accent);font-family:var(--f-mono)}
+.tech{background:rgba(0,0,0,.3);border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:14px}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.part{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid rgba(63,224,139,.22);border-radius:9px;padding:5px 6px 5px 11px;min-width:0}
+.part span{font:500 12.5px var(--f-mono);color:var(--fg)}
+.part a{font:600 11.5px var(--f-body);text-decoration:none;color:var(--accent);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.part a:hover{border-color:var(--accent);box-shadow:0 0 10px var(--glow)}
+.part a.pname{font:500 12.5px var(--f-mono);color:var(--fg);background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;white-space:normal;box-shadow:none}
+.part.shop{background:none;border:0;padding:0}
+.part.big{background:var(--accent-soft);border:1px solid rgba(63,224,139,.22);padding:9px 10px 9px 14px}
+.part.big a{font-size:13px;padding:4px 11px}
+.replace{background:linear-gradient(90deg,var(--pro-soft),transparent 70%);border-left:2px solid var(--pro);border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+.replace ul{margin:6px 0 0;padding-left:18px}
+/* tables */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12.5px var(--f-head);letter-spacing:.03em;color:var(--brass);background:rgba(5,11,8,.92);position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--f-mono);font-size:13px}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-family:var(--f-mono)}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:rgba(63,224,139,.05)}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--accent-soft)}
+a{color:var(--accent)}
+.linkbtn{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.school{display:grid;gap:14px}
+.stats{display:flex;flex-wrap:wrap;gap:14px}
+.stat{padding:12px 18px;min-width:150px}
+.stat b{display:block;font:600 30px var(--f-head);font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(63,224,139,.35)}
+.stat span{font-size:13px;color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted);max-width:75ch}
+/* stock */
+.iform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding-top:4px}
+.iform label{display:flex;flex-direction:column;gap:5px;font:600 13px var(--f-head);letter-spacing:.02em;color:var(--brass);min-width:0}
+.iform label.wide{grid-column:1/-1}
+.iform input,.iform select{font:400 16px var(--f-body);color:var(--fg);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:9px;padding:10px 11px;min-width:0;min-height:44px}
+.iform input:focus,.iform select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+.formbtns{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.btn{font:600 14px var(--f-head);letter-spacing:.03em;color:var(--fg);background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:9px;padding:9px 16px;min-height:40px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.btn:hover{border-color:var(--accent);box-shadow:0 0 14px rgba(63,224,139,.18)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 0 20px var(--glow)}
+.btn.small{font-size:12.5px;padding:5px 10px;min-height:32px}
+.btn.danger{color:var(--pro);border-color:var(--pro)}
+.btn:disabled{opacity:.6;cursor:default}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;accent-color:var(--accent)}
+.pill{display:inline-block;font:600 11.5px var(--f-head);letter-spacing:.06em;padding:3px 9px;border-radius:6px;border:1px solid currentColor}
+.pill.ok{background:var(--basic-soft);color:var(--basic)}
+.pill.low{background:var(--warn-soft);color:var(--warn);box-shadow:0 0 12px rgba(255,156,85,.2)}
+.pill.out{background:var(--pro-soft);color:var(--pro);box-shadow:0 0 12px rgba(255,126,108,.25)}
+.lowcount{color:var(--warn)}
+.qty{display:flex;align-items:center;justify-content:center;gap:8px}
+.qty b{min-width:2.4ch;text-align:center;font:600 18px var(--f-head);font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(63,224,139,.35)}
+.qbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:rgba(0,0,0,.3);color:var(--fg);font:600 18px var(--f-mono);cursor:pointer;line-height:1;transition:border-color .12s,color .12s,box-shadow .12s}
+.qbtn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px var(--glow)}
+td .sub,.sub{font-size:12.5px;color:var(--muted)}
+td .part.shop{margin-top:5px}
+td.acts{white-space:nowrap}
+td.acts .btn+.btn{margin-left:6px}
+table.stock td{vertical-align:middle}
+.empty{border-style:dashed;padding:24px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.empty b{font-family:var(--f-head);letter-spacing:.02em}
+.empty span{color:var(--muted)}
+.addform summary h3{font-family:var(--f-head);letter-spacing:.02em}
+.photofield{display:flex;flex-direction:column;gap:6px;grid-column:1/-1}
+.flabel{font:600 13px var(--f-head);letter-spacing:.02em;color:var(--brass)}
+.photorow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photoctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.prev{width:104px;height:78px;object-fit:cover;border-radius:9px;border:1px solid var(--line2);box-shadow:0 0 16px rgba(63,224,139,.15)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.iform label.filebtn{display:inline-flex;flex-direction:row;align-items:center;font:600 14px var(--f-head);color:var(--fg);cursor:pointer}
+.iform input.vh:focus-visible+.filebtn,.filebtn:focus-within{outline:2px solid var(--brass);outline-offset:2px}
+.where{display:flex;align-items:center;gap:10px;min-width:0}
+.thumbbtn{padding:0;border:1px solid var(--line2);border-radius:8px;background:rgba(0,0,0,.3);cursor:zoom-in;flex:none;line-height:0;transition:box-shadow .15s,border-color .15s}
+.thumbbtn:hover{border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.thumb{width:58px;height:44px;object-fit:cover;border-radius:7px;display:block}
+.nophoto{font-size:11.5px;color:var(--muted);border:1px dashed var(--line2);border-radius:8px;padding:10px 6px;flex:none}
+#lightbox{position:fixed;inset:0;z-index:30;background:rgba(3,8,5,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#lightbox[hidden]{display:none!important}
+#lb-img{max-width:100%;max-height:calc(100% - 60px);border-radius:10px;object-fit:contain;border:1px solid var(--line2);box-shadow:0 0 40px rgba(63,224,139,.15)}
+#lb-close{align-self:flex-end}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--solid);color:var(--fg);border:1px solid var(--accent);box-shadow:0 0 24px var(--glow);padding:11px 18px;border-radius:10px;font-size:14px;z-index:20;max-width:min(520px,calc(100vw - 32px))}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;background:rgba(0,0,0,.25)}
+footer .wrap{padding-block:18px 30px;max-width:1180px}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:12px;background:rgba(0,0,0,.3);align-self:flex-start}
+.seg button{font:600 14px var(--f-head);letter-spacing:.03em;color:var(--muted);background:none;border:0;border-radius:9px;padding:10px 18px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--bg);box-shadow:0 0 14px var(--glow)}
+.seg b{font:600 12.5px var(--f-head);margin-left:4px}
+.fav{width:44px;height:44px;font-size:24px;line-height:1;color:var(--muted);background:none;border:1px solid var(--line2);border-radius:10px;cursor:pointer;flex:none}
+.fav[aria-pressed=true],.favwide[aria-pressed=true]{color:var(--brass);border-color:var(--brass)}
+.favwide{align-self:flex-start;min-height:44px}
+#favnote:empty{display:none}
+ul.slist{list-style:none;margin:0;padding:0}
+.slist li{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line)}
+.slist li:last-child{border-bottom:0}
+.slist a{flex:1;min-width:0;display:flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.slist a:hover,.slist a:active{color:var(--accent)}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* phones: tables become one card per row, each cell labeled from its column heading */
+@media (max-width:600px){
+  .tbl{overflow-x:visible}
+  table.stack thead{display:none}
+  table.stack tr{display:grid;padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{display:flow-root;border:0;padding:5px 0 5px 104px;text-align:left;white-space:normal;min-width:0;overflow-wrap:anywhere}
+  table.stack td::before{content:attr(data-l);float:left;width:96px;margin-left:-104px;color:var(--brass);font:600 12.5px/1.6 var(--f-head);letter-spacing:.02em;overflow-wrap:normal}
+  table.stack td[data-l=""]{padding-left:0}
+  table.stack td[data-l=""]::before{display:none}
+  table.stack td:empty{display:none}
+  table.stack td.num{text-align:left}
+  table.stack .qty{justify-content:flex-start}
+  tbody tr:hover td,tbody tr.click:hover td{background:none}
+  td.acts{white-space:normal;padding-top:8px}
+  td.acts .btn{min-height:42px;padding:8px 14px}
+  .qbtn{width:44px;height:44px;font-size:20px}
+  .btn.small{min-height:40px}
+  .back{padding:10px 0}
+  .brand span{display:none}
+  .logo{width:34px;height:34px}
+  .top .wrap{padding-block:10px;gap:8px 12px}
+  .hero-sub{font-size:16px}
+  .part a{padding:6px 10px;font-size:12.5px}
+  .seg{align-self:stretch}.seg button{flex:1;padding:11px 6px}
+  .favwide{align-self:stretch}
+}
+@media (max-width:600px){.pbody{padding-left:18px}nav.tabs{width:100%}nav.tabs button{flex:1;padding:8px 2px;font-size:13px}.brand h1{font-size:19px}.cmd kbd{display:none}.hrow b{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card:hover{transform:none}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="2" width="36" height="36" rx="10" stroke-opacity=".45"/>
+      <path d="M9 22h7l2-3h4l2 3h7"/><path d="M20 19v-6"/><path d="M15 13h10"/><path d="M12 22v5M28 22v5"/><circle cx="20" cy="30" r="1.6" fill="currentColor" stroke="none"/>
+    </svg>
+    <div><h1>School Fixture Repair Guide</h1><span>NYC public school restrooms: toilets, urinals, sinks, faucets, showers, fountains</span></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="t-fixtures" data-view="fixtures" aria-selected="true">Fixtures</button>
+    <button role="tab" id="t-parts" data-view="parts" aria-selected="false">Parts</button>
+    <button role="tab" id="t-stock" data-view="stock" aria-selected="false">Stock</button>
+    <button role="tab" id="t-schools" data-view="schools" aria-selected="false">Schools</button>
+    <button role="tab" id="t-models" data-view="models" aria-selected="false">Models</button>
+  </nav>
+</div></header>
+
+<main><div class="wrap" id="view"></div></main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo of where it's kept" hidden>
+  <button class="btn" id="lb-close">Close</button>
+  <img id="lb-img" alt="Where it's kept">
+</div>
+
+<footer><div class="wrap">
+  Sources: repair steps are general commercial-plumbing practice, so always check the manufacturer's instructions for your model. School bathroom counts come from the NYC DOE Local Law 60 report (2016–17) on NYC Open Data. Model list comes from the U.S. Department of Energy Compliance Certification Database (commercial toilets, urinals, metering faucets), data as of Nov 20, 2026. In NYC, replacing fixtures or altering piping generally requires a licensed master plumber. Follow your building's work-order process.
+</div></footer>
+
+<script>
+const LV={basic:["basic","Basic"],cust:["cust","Custodial"],pro:["pro","Plumber / trades"]};
+const chip=l=>`<span class="chip ${LV[l][0]}">${LV[l][1]}</span>`;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const SHUTOFF_FV="Close the control stop: the screwdriver or wrench stop on the supply side of the flush valve. Turn it clockwise until it stops, then flush once to relieve pressure.";
+
+const GUIDES=[
+{id:"flushometer-toilet",name:"Flushometer toilet (manual handle)",cat:"Toilets",
+ blurb:"Tankless toilet with an exposed chrome flush valve and side handle. It's the standard student-restroom toilet.",
+ identify:"No tank. A chrome valve with a handle sits above the bowl, fed by a pipe from the wall, with a control stop on the supply side. The bowl is usually wall-hung or floor-mounted with a top spud.",
+ doe:["Flushometer Valve Toilets (Other than Blowout Toilets)","Blowout Toilets"],
+ tools:["Flat screwdriver or control-stop key","Smooth-jaw (strap) wrench, to avoid marring chrome","Flushometer rebuild kit matched to the valve's gpf","Closet auger","Flashlight"],
+ safety:["Close the control stop before opening the valve. Line pressure is behind it.","Restrooms with students present must be closed or the stall taped off before work."],
+ problems:[
+  {s:"Runs continuously / won't shut off",lvl:"cust",c:"Debris in the bypass hole of the diaphragm or piston, or a worn or split diaphragm.",
+   f:[SHUTOFF_FV,"Unscrew the outside cover with a strap wrench, then lift off the inside cover.","Lift out the diaphragm or piston assembly.","Clean the small bypass hole with a fine wire. Do not enlarge it.","If the rubber is torn, swollen or hard, replace the whole inside-parts kit.","Reassemble, open the control stop and test several flushes."],
+   t:"Match the rebuild kit to the valve's gpf rating, stamped on the valve or the old diaphragm (1.28 / 1.6 / 3.5). A higher-gpf kit in a low-flow valve wastes water and can overflow some bowls. Diaphragm valves use a diaphragm kit; piston valves use a piston kit.",
+   p:["Diaphragm or piston kit","Relief valve","Inside cover gasket"]},
+  {s:"Weak flush / doesn't clear the bowl",lvl:"cust",c:"Control stop partly closed, wrong (low-gpf) kit, clogged supply screen, low building pressure, or a partial clog in the bowl.",
+   f:["Open the control stop fully, then back it off slightly if the flush splashes.","Check the gpf stamped on the bowl against the valve kit.","Run a closet auger through the bowl to check for a partial blockage.","If several fixtures are weak at once, report low supply pressure to the custodian engineer."],
+   t:"Most flushometers need about 25–35 psi flowing at the valve. Diaphragm valves can short-flush if the relief-valve stem is bent.",
+   p:["Rebuild kit (correct gpf)"]},
+  {s:"Short flush or double flush",lvl:"cust",c:"Worn or wrong relief valve, a bent handle plunger, or a damaged diaphragm.",
+   f:[SHUTOFF_FV,"Inspect the relief valve and handle plunger; replace bent parts.","Replace the diaphragm kit if worn."],
+   p:["Relief valve","Handle repair kit"]},
+  {s:"Water leaking from the handle",lvl:"basic",c:"Worn handle packing or seal.",
+   f:[SHUTOFF_FV,"Unscrew the handle coupling nut.","Replace the handle repair kit (seal, plunger, bushing).","Reinstall hand-tight plus a quarter turn with a strap wrench."],
+   p:["Handle repair kit"]},
+  {s:"Leak at the vacuum breaker or spud",lvl:"cust",c:"Worn vacuum-breaker sleeve or loose spud coupling.",
+   f:[SHUTOFF_FV,"Loosen the tailpiece and spud couplings.","Replace the vacuum breaker kit or spud gasket.","Re-tighten and check for drips."],
+   t:"The vacuum breaker is a required backflow device. Never remove it or replace it with a plain tube.",
+   p:["Vacuum breaker kit","Spud coupling and gasket"]},
+  {s:"Clogged bowl",lvl:"basic",c:"Paper or objects in the trapway, which is common in schools.",
+   f:["Use a flange plunger first.","If that fails, use a closet auger and crank it through the trapway.","For repeated clogs, the object may be lodged. Report it for bowl removal."],
+   t:"Wall-hung bowls must be pulled from the carrier to remove lodged objects. That's a trades job.",
+   p:[]},
+  {s:"Wall-hung bowl loose or leaking at the wall",lvl:"pro",c:"Loose carrier nuts or a failed bowl gasket.",
+   f:["Close the restroom stall.","Submit a work order. The bowl must be removed to replace the gasket and re-tighten the carrier."],p:["Bowl-to-carrier gasket","Carrier bolts and nuts"]}
+ ],
+ replace:["Valve body is cracked or the threads are stripped.","Chrome is corroded through and won't hold a seal.","Repeated rebuilds fail within months.","Upgrading to sensor or low-flow valves as part of a restroom renovation.","Bowl is cracked or chipped (sanitary hazard)."],
+ life:"Rebuild kits: about 3–7 years. Valve body: 20+ years."},
+
+{id:"sensor-flushometer",name:"Sensor flushometer (automatic)",cat:"Toilets",
+ blurb:"Battery or hard-wired electronic flush valve for toilets and urinals.",
+ identify:"Like a manual flushometer, but with a sensor window and often a small override button instead of a handle. It can be a retrofit module on top of a manual valve.",
+ doe:["Flushometer Valve Toilets (Other than Blowout Toilets)","Urinals (except trough-type)"],
+ tools:["Batteries for the module (check its label)","Small screwdriver / hex key for the cover","Flushometer rebuild kit","Soft cloth"],
+ safety:["Close the control stop before opening the valve.","Hard-wired units: shut power at the transformer before opening wiring."],
+ problems:[
+  {s:"Doesn't flush at all",lvl:"basic",c:"Dead batteries, a dirty sensor window, or a failed solenoid.",
+   f:["Press the override button. If it flushes, the valve is fine and the sensor or batteries are the issue.","Replace the batteries.","Wipe the sensor window clean.","If the override does nothing, close the stop and check the solenoid or diaphragm."],
+   t:"Many units blink a red LED when the battery is low. Hard-wired units use a 24 VAC transformer, so check its output with a meter.",
+   p:["Batteries","Solenoid operator","Sensor module"]},
+  {s:"Phantom (ghost) flushing",lvl:"cust",c:"Sensor range too long, reflective surfaces like stall doors, or sunlight.",
+   f:["Adjust the sensor range if the model allows it (see manufacturer instructions).","Check for a mirror or shiny partition in the sensor's line."],
+   p:[]},
+  {s:"Runs continuously",lvl:"cust",c:"Debris in the diaphragm bypass, or the solenoid stuck open.",
+   f:[SHUTOFF_FV,"Clean or replace the diaphragm as with a manual flushometer.","If it still runs, replace the solenoid operator."],
+   p:["Diaphragm kit","Solenoid operator"]}
+ ],
+ replace:["Sensor module fails after new batteries and cleaning.","Unit has been vandalized or the housing is cracked.","Parts no longer available for the model."],
+ life:"Batteries: about 2–4 years depending on use. Sensor modules: about 8–12 years."},
+
+{id:"pressure-assist",name:"Pressure-assist tank toilet",cat:"Toilets",
+ blurb:"Tank toilet with a sealed pressure vessel inside, listed as a 'flushometer tank' toilet in DOE data.",
+ identify:"Looks like a regular tank toilet, but lifting the lid shows a sealed plastic vessel instead of open water. Flush is loud and forceful.",
+ doe:["Flushometer Tank Toilets"],
+ tools:["Adjustable wrench","Manufacturer's cartridge kit","Test gauge (for trades)","Closet auger"],
+ safety:["Never open or drill the pressure vessel. It's under line pressure.","Shut the supply stop and flush to depressurize before working on the cartridge."],
+ problems:[
+  {s:"Weak flush",lvl:"cust",c:"Low supply pressure (needs about 20+ psi), a clogged inlet screen, or a failing cartridge.",
+   f:["Check that the supply stop is fully open.","Shut the supply, disconnect it and clean the inlet screen.","If the flush is still weak, replace the flush cartridge per the manufacturer's kit."],
+   p:["Flush cartridge","Inlet screen"]},
+  {s:"Runs / hisses between flushes",lvl:"cust",c:"Worn cartridge seal letting water pass into the bowl.",
+   f:["Shut off and depressurize.","Replace the flush cartridge or its seal kit."],
+   t:"Many pressure-assist units have a cartridge test procedure. If water bubbles from the cartridge with the supply on, the cartridge is bad.",
+   p:["Cartridge seal kit"]},
+  {s:"Leak at the base",lvl:"pro",c:"Failed wax ring or a cracked bowl.",
+   f:["Close the stall and submit a work order for a reset or replacement."],p:["Wax ring","Closet bolts"]}
+ ],
+ replace:["Vessel is cracked or leaking. The vessel or the whole toilet is replaced.","Cartridges fail repeatedly."],
+ life:"Cartridges: about 5–10 years. Vessel: about 15–20 years."},
+
+{id:"gravity-tank",name:"Gravity tank toilet",cat:"Toilets",
+ blurb:"Standard residential-style toilet, found in staff rooms, nurse's offices and smaller buildings.",
+ identify:"Open tank with water, a flapper at the bottom and a fill valve on the left.",
+ doe:["Gravity tank-type toilets"],
+ tools:["Flapper (universal or exact brand)","Fill valve kit","Adjustable wrench","Sponge and bucket","Flange plunger"],
+ safety:["Close the supply stop behind the toilet and flush before working in the tank."],
+ problems:[
+  {s:"Runs continuously",lvl:"basic",c:"Worn flapper, a chain too short, or the water level set too high.",
+   f:["Lift the lid and check whether water is spilling into the overflow tube.","If so, lower the float on the fill valve.","If not, the flapper is leaking. Shut off the water, unhook the flapper and replace it.","Set the chain with a little slack."],
+   t:"Dye test: put food coloring in the tank. If color shows in the bowl in 15 minutes without flushing, the flapper leaks.",
+   p:["Flapper","Fill valve"]},
+  {s:"Slow refill / tank won't fill",lvl:"basic",c:"Clogged or worn fill valve.",
+   f:["Shut the water off and remove the fill valve cap.","Flush debris by holding a cup over it and briefly opening the supply.","Replace the fill valve if it still fails."],p:["Fill valve"]},
+  {s:"Rocking or leaking at the base",lvl:"cust",c:"Loose closet bolts or a failed wax ring.",
+   f:["Tighten the closet bolts gently. Over-tightening cracks porcelain.","If it still leaks, pull the toilet and replace the wax ring."],p:["Wax ring","Closet bolts"]}
+ ],
+ replace:["Tank or bowl is cracked.","Old high-flow toilet (3.5 gpf or more): replacing it saves water."],
+ life:"Flappers: about 3–5 years. Fill valves: about 5–7 years."},
+
+{id:"urinal-flush-valve",name:"Urinal with flush valve",cat:"Urinals",
+ blurb:"Wall-hung urinal with a manual or sensor flushometer.",
+ identify:"Wall-hung china urinal with a chrome flush valve above. The gpf (0.125–1.0) is stamped on the urinal or valve.",
+ doe:["Urinals (except trough-type)"],
+ tools:["Urinal flushometer rebuild kit (correct gpf)","Strap wrench","Urinal descaler (acid-based, per district rules)","Small auger","Gloves and eye protection"],
+ safety:["Close the control stop before opening the valve.","Wear gloves and eye protection when using descaler. Never mix chemicals."],
+ problems:[
+  {s:"Runs continuously",lvl:"cust",c:"Same as a toilet flushometer: debris in the bypass or a worn diaphragm.",
+   f:[SHUTOFF_FV,"Open the valve and clean or replace the diaphragm kit.","Use a urinal-rated kit (0.125, 0.5 or 1.0 gpf), not a toilet kit."],
+   p:["Urinal diaphragm kit"]},
+  {s:"Slow draining / overflows",lvl:"cust",c:"Urine scale (uric salts) building up in the trap and drain line.",
+   f:["Remove the strainer.","Apply urinal descaler and let it sit per the label.","Run a small auger through the trap.","Flush several times."],
+   t:"Low-flow and 0.125 gpf urinals scale faster. Scheduled descaling prevents emergency calls. Severe line scale needs trades with a drain machine.",
+   p:["Strainer","Descaler"]},
+  {s:"Odor",lvl:"basic",c:"Dry or scaled trap, a missing strainer or urine on the floor and wall.",
+   f:["Flush to refill the trap.","Clean the bowl, strainer and the wall below.","Descale the trap if odor persists."],p:[]},
+  {s:"Leak at the spud (water at the wall)",lvl:"cust",c:"Worn spud gasket.",
+   f:[SHUTOFF_FV,"Loosen the spud coupling, replace the gasket and re-tighten."],p:["Spud gasket"]}
+ ],
+ replace:["Urinal is cracked or chipped.","Trap is fully scaled and can't be cleared.","Converting to low-flow (0.125 gpf) during renovation."],
+ life:"Rebuild kits: about 3–7 years. China: 30+ years unless damaged."},
+
+{id:"waterless-urinal",name:"Waterless urinal",cat:"Urinals",
+ blurb:"No-flush urinal with a replaceable trap cartridge.",
+ identify:"No flush valve or water supply. There's a cartridge or trap insert in the bowl.",
+ doe:[],
+ tools:["Cartridge removal tool","Replacement cartridges","Manufacturer-approved cleaner","Gloves"],
+ safety:["Use only the cleaner approved by the manufacturer. Harsh chemicals destroy the sealing liquid."],
+ problems:[
+  {s:"Strong odor",lvl:"basic",c:"Cartridge is spent, or the sealing liquid has been washed out by a bucket of water.",
+   f:["Replace the cartridge using the removal tool.","Add fresh sealant if the model uses it.","Never pour water down the urinal during cleaning."],p:["Cartridge","Sealing liquid"]},
+  {s:"Slow draining",lvl:"basic",c:"Cartridge clogged with sediment.",
+   f:["Replace the cartridge."],p:["Cartridge"]}
+ ],
+ replace:["Housing is cracked, or the cartridge cost exceeds a low-flow retrofit."],
+ life:"Cartridges: about every 1,500–7,000 uses (check the label)."},
+
+{id:"metering-faucet",name:"Metering (push-button) faucet",cat:"Faucets & sinks",
+ blurb:"Self-closing faucet that runs for a set time after you push it. It's common in student restrooms.",
+ identify:"Push-button or push-top handle and no lever. Water shuts off on its own after a few seconds.",
+ doe:["Metering Faucets"],
+ tools:["Cartridge (exact brand and model)","Small screwdriver / hex key","Adjustable wrench","Aerator key","Vinegar or descaler"],
+ safety:["Close the supply stops under the sink before removing the cartridge."],
+ problems:[
+  {s:"Runs too long or too short",lvl:"cust",c:"Timing is out of adjustment, or the cartridge is worn.",
+   f:["Many cartridges have a timing screw under the button cap. Turn it to adjust run time, per the manufacturer.","If it can't be adjusted, replace the cartridge."],
+   t:"DOE limit for metering faucets is 0.25 gallons per cycle. Run times are typically about 10 seconds.",
+   p:["Metering cartridge"]},
+  {s:"Won't shut off",lvl:"cust",c:"Debris in the cartridge, or a failed cartridge.",
+   f:["Shut the supply stops.","Unscrew the cartridge and rinse debris out.","Replace the cartridge if it still runs."],p:["Metering cartridge"]},
+  {s:"Low flow / sputtering",lvl:"basic",c:"Clogged aerator or flow restrictor.",
+   f:["Unscrew the aerator with an aerator key.","Soak it in vinegar and brush it clean, or replace it with the same flow rating."],p:["Vandal-resistant aerator (0.5 gpm)"]},
+  {s:"Button stuck down",lvl:"basic",c:"Scale or soap buildup around the button.",
+   f:["Clean around the button. If it's still sticky, replace the cartridge."],p:["Metering cartridge"]}
+ ],
+ replace:["Body cracked or vandalized.","Cartridges are no longer made for the model."],
+ life:"Cartridges: about 3–5 years in heavy use."},
+
+{id:"sensor-faucet",name:"Sensor (touchless) faucet",cat:"Faucets & sinks",
+ blurb:"Electronic faucet that turns on when it detects hands.",
+ identify:"No handle. A sensor eye sits on the spout or base, with a control box and solenoid under the sink.",
+ doe:["Metering Faucets"],
+ tools:["Batteries (check control box label)","Small screwdriver","Replacement solenoid","Aerator key"],
+ safety:["Close the supply stops before opening the solenoid.","If hot water feeds through a mixing valve, don't change its temperature setting. That's a trades item."],
+ problems:[
+  {s:"No water",lvl:"basic",c:"Dead batteries, a closed supply stop, or a clogged filter screen.",
+   f:["Replace the batteries in the control box.","Make sure the supply stops are open.","Close the stops and clean the inlet filter screen at the solenoid."],p:["Batteries","Filter screen"]},
+  {s:"Runs on its own / won't stop",lvl:"cust",c:"Sensor seeing the sink bowl, or a solenoid stuck open.",
+   f:["Clean the sensor eye.","Adjust the sensor range if available.","Replace the solenoid if it keeps running with the sensor covered."],p:["Solenoid"]},
+  {s:"Water too hot or too cold",lvl:"pro",c:"Mixing valve problem.",
+   f:["Submit a work order. Mixing valve adjustment is a trades task."],t:"Under-sink thermostatic mixing valves (ASSE 1070) limit lavatory temperatures. Adjust only with a thermometer per the spec.",p:[]}
+ ],
+ replace:["Electronic module failed after batteries, cleaning and solenoid.","Vandalized sensor."],
+ life:"Batteries: about 2–3 years. Solenoids: about 5–10 years."},
+
+{id:"lever-faucet",name:"Handle or lever faucet",cat:"Faucets & sinks",
+ blurb:"Two-handle or single-lever faucet on classroom sinks, staff restrooms and kitchens.",
+ identify:"Turn handles or a lever. Check under the handle cap for brand and cartridge style.",
+ doe:[],
+ tools:["Cartridge or stem (bring the old one to match)","Seat wrench","O-rings and washers","Adjustable wrench","Plumber's grease"],
+ safety:["Close the supply stops under the sink and open the faucet to relieve pressure."],
+ problems:[
+  {s:"Drips from the spout",lvl:"basic",c:"Worn washer and seat on compression stems, or a worn cartridge.",
+   f:["Close the stops.","Pop off the handle cap, remove the screw and the handle.","Unscrew the stem or pull the cartridge clip.","Replace the washer or cartridge with an exact match and grease the O-rings.","Reassemble and test."],
+   t:"Compression stems: replace the seat washer and check the seat for pitting. Use a seat wrench to replace pitted seats.",p:["Cartridge or stem","Seat washer","Seats and springs"]},
+  {s:"Leaks around the handle or base",lvl:"basic",c:"Worn O-rings or packing.",
+   f:["Close the stops, remove the handle and stem, and replace the O-rings.","Grease them before reinstalling."],p:["O-ring kit"]},
+  {s:"Low flow",lvl:"basic",c:"Clogged aerator.",
+   f:["Unscrew the aerator, clean or replace it."],p:["Aerator"]}
+ ],
+ replace:["Body is cracked or corroded.","Parts can't be identified or found.","Upgrading to a sensor or metering faucet for student use."],
+ life:"Cartridges: about 5–10 years. Faucets: about 15–20 years."},
+
+{id:"sink-drain",name:"Sinks & drains",cat:"Faucets & sinks",
+ blurb:"Lavatory sinks, classroom sinks and mop (service) sinks.",
+ identify:"Any wall-hung, countertop or floor sink, with a P-trap below.",
+ doe:[],
+ tools:["Bucket","Channel-lock pliers","Hand auger (1/4 in.)","Replacement P-trap and slip washers","Plunger"],
+ safety:["Put a bucket under the trap before loosening it.","Never use chemical drain openers before snaking. They splash back."],
+ problems:[
+  {s:"Slow or clogged drain",lvl:"basic",c:"Hair, paper, soap or objects in the trap.",
+   f:["Remove the pop-up stopper or strainer and clean it.","Plunge with the overflow hole covered.","Loosen the P-trap slip nuts, remove the trap and clear it.","Snake the wall arm if the blockage is past the trap."],p:["Slip washers"]},
+  {s:"Leaking under the sink",lvl:"basic",c:"Loose slip nuts, worn washers or a supply line leak.",
+   f:["Dry everything and find where drips start.","Tighten the slip nuts a quarter turn.","Replace slip washers or the supply line if needed."],p:["Slip washers","Braided supply line"]},
+  {s:"Wall-hung sink loose or pulling away",lvl:"pro",c:"Loose carrier or a broken wall bracket.",
+   f:["Tape off the sink and submit a work order. A falling sink is a safety hazard."],p:[]},
+  {s:"Mop sink faucet leaking at the hose",lvl:"basic",c:"Worn vacuum breaker or hose washer.",
+   f:["Replace the hose washer.","If water spits from the vacuum breaker, replace the vacuum breaker kit."],p:["Hose washer","Vacuum breaker kit"]}
+ ],
+ replace:["Sink is cracked or chipped.","Drain body is corroded through.","Accessible (ADA) sink is required during renovation and the old one doesn't meet clearances."],
+ life:"Traps: about 10–20 years. China sinks: 30+ years."},
+
+{id:"showerhead",name:"Showerheads & shower valves",cat:"Showers",
+ blurb:"Locker room and gym showers, usually vandal-resistant heads with a pressure-balance or metering valve.",
+ identify:"Wall-mounted head, often tamper-proof, with a push-button or single handle valve.",
+ doe:[],
+ tools:["Tamper-proof bit set","Strap wrench","Thread tape","Descaler (vinegar)","Valve cartridge for the brand"],
+ safety:["Shut off the shower's stops or the zone valve before removing a cartridge.","Scald protection devices must not be removed or bypassed."],
+ problems:[
+  {s:"Low pressure / spray pattern bad",lvl:"basic",c:"Mineral scale in the head or a clogged screen.",
+   f:["Remove the head (tamper-proof bit if needed).","Soak it in vinegar and brush the nozzles.","Clean the inlet screen and reinstall with new thread tape."],p:["Thread tape","Head screen"]},
+  {s:"Drips after shutoff",lvl:"cust",c:"Worn valve cartridge.",
+   f:["Shut the stops.","Replace the valve cartridge with the exact brand and model."],p:["Shower valve cartridge"]},
+  {s:"Water too hot / temperature swings",lvl:"pro",c:"Pressure-balance or thermostatic valve failing.",
+   f:["Close the shower and submit a work order right away. Scald risk."],t:"Master mixing valves for gang showers are trades items. Verify outlet temperature with a thermometer after repair.",p:[]}
+ ],
+ replace:["Head is vandalized or won't come clean.","Valve body is damaged."],
+ life:"Heads: about 5–10 years. Cartridges: about 5–8 years."},
+
+{id:"drinking-fountain",name:"Drinking fountains & bottle fillers",cat:"Fountains",
+ blurb:"Push-button fountains, chilled units and bottle-filling stations.",
+ identify:"Wall-mounted bubbler, often with a chiller below and sometimes a bottle filler above.",
+ doe:[],
+ tools:["Small screwdriver (stream adjustment)","Replacement filter (bottle fillers)","Adjustable wrench"],
+ safety:["Lead testing results and water-quality issues go to the school's facilities and health contacts. Don't put an out-of-service fountain back into use on your own."],
+ problems:[
+  {s:"Stream too high or too low",lvl:"basic",c:"Stream regulator needs adjustment.",
+   f:["Find the regulator screw (usually under the push button or on the valve).","Turn it a little at a time and test."],p:[]},
+  {s:"Won't shut off / drips",lvl:"cust",c:"Worn valve cartridge or push-button valve.",
+   f:["Shut the supply stop.","Replace the valve cartridge."],p:["Valve cartridge"]},
+  {s:"Filter light on (bottle filler)",lvl:"basic",c:"Filter has reached its gallon limit.",
+   f:["Shut the supply if required, twist out the old filter and install a new one.","Reset the filter counter."],p:["Filter cartridge"]},
+  {s:"Water not cold",lvl:"pro",c:"Chiller fan, compressor or refrigerant problem.",
+   f:["Clean the chiller vents of dust.","If it's still warm, submit a work order for refrigeration service."],p:[]}
+ ],
+ replace:["Chiller has failed and repair costs more than half the price of a new unit.","Upgrading older fountains to bottle fillers."],
+ life:"Filters: per gallon rating. Chillers: about 10–15 years."}
+];
+
+// store search terms: fixture keyword + part name, unless the part already names the fixture
+const KW={"flushometer-toilet":"flushometer","sensor-flushometer":"sensor flushometer","pressure-assist":"pressure assist toilet","gravity-tank":"toilet","urinal-flush-valve":"urinal","waterless-urinal":"waterless urinal","metering-faucet":"metering faucet","sensor-faucet":"sensor faucet","lever-faucet":"faucet","sink-drain":"sink","showerhead":"shower","drinking-fountain":"drinking fountain"};
+function partQuery(g,part){
+  const p=part.replace(/\(.*?\)/g,"").replace(/\s+or\s+\S+/gi,"").trim().toLowerCase();
+  const k=(KW[g.id]||"").split(" ");
+  const rest=p.split(/\s+/).filter(w=>!k.includes(w));
+  return [...k,...rest].join(" ").trim();
+}
+// ---- Part-type catalog ----
+// m = how to match the right replacement; k = makers commonly found in commercial restrooms
+const PCAT=["Flush valve parts","Toilet parts","Faucet & fountain parts","Electronic parts","Seals, screens & drain parts","Supplies"];
+const PARTS=[
+ {id:"fv-rebuild",n:"Flushometer rebuild kit (diaphragm or piston)",c:"Flush valve parts",q:"flushometer rebuild kit",
+  d:"The inside parts of a flush valve: the diaphragm or piston, relief valve and guide. It controls how much water each flush uses and stops the flow afterward.",
+  m:["Brand and model of the valve (on the body or cap, e.g. a Royal or AquaVantage series name)","Diaphragm or piston type: piston kits are a plastic cylinder, diaphragm kits are a rubber disc","Gallons per flush: toilet 1.28 / 1.6 / 3.5, urinal 0.125 / 0.5 / 1.0","Toilet or urinal: kits are not interchangeable"],
+  v:["Toilet diaphragm kit","Urinal diaphragm kit","Piston kit","Inside-parts kit (complete)"],k:"Sloan, Zurn, TOTO, American Standard",life:"3–7 years",lvl:"cust"},
+ {id:"relief-valve",n:"Flush valve relief valve",c:"Flush valve parts",q:"flushometer relief valve",
+  d:"Small stem in the center of the diaphragm. The handle plunger tips it to start the flush.",
+  m:["Valve brand and model","Gpf: relief valves are often color-coded by flush volume"],v:["Included in most rebuild kits"],k:"Sloan, Zurn",life:"Replace with each rebuild",lvl:"cust"},
+ {id:"inside-cover",n:"Flush valve inside cover and gasket",c:"Flush valve parts",q:"flushometer inside cover",
+  d:"Cap under the chrome outside cover that seals the top of the diaphragm chamber.",
+  m:["Valve brand and model"],v:["Cover only","Cover with gasket"],k:"Sloan, Zurn",life:"10+ years; replace if cracked",lvl:"cust"},
+ {id:"handle-kit",n:"Flush valve handle repair kit",c:"Flush valve parts",q:"flushometer handle repair kit",
+  d:"Handle, plunger, bushing, seal and coupling nut. It fixes leaks at the handle and sticky or loose handles.",
+  m:["Valve brand","Standard or ADA (longer) handle","Chrome or other finish"],v:["Seal and bushing only","Complete handle assembly","ADA handle"],k:"Sloan, Zurn, American Standard",life:"5–10 years",lvl:"basic"},
+ {id:"vacuum-breaker",n:"Vacuum breaker kit",c:"Flush valve parts",q:"flushometer vacuum breaker kit",
+  d:"Backflow device that stops dirty water from being siphoned back into the drinking-water supply. It's required by code.",
+  m:["Valve brand","Toilet or urinal (tube length differs)","Service sink faucets use a different hose-end vacuum breaker"],v:["Rebuild kit (sleeve and cap)","Complete vacuum breaker and tube","Hose-end (service sink)"],k:"Sloan, Zurn, Chicago Faucets, T&S",life:"5–10 years",lvl:"cust"},
+ {id:"spud",n:"Spud coupling and gasket",c:"Flush valve parts",q:"flushometer spud coupling",
+  d:"Nut and rubber gasket that connect the flush valve's outlet tube to the inlet on top of the bowl or urinal.",
+  m:["Spud size: 1-1/2 in. for toilets, 3/4 in. for most urinals"],v:["Gasket only","Coupling nut, flange and gasket"],k:"Sloan, Zurn",life:"10+ years",lvl:"cust"},
+ {id:"pa-cartridge",n:"Pressure-assist flush cartridge",c:"Toilet parts",q:"pressure assist flush cartridge",
+  d:"Valve assembly on top of a pressure-assist vessel. It releases the stored pressure for the flush and reseals.",
+  m:["Brand and model printed on the vessel lid","Vessel series number"],v:["Complete cartridge","Seal kit only"],k:"Flushmate (Sloan)",life:"5–10 years",lvl:"cust"},
+ {id:"flapper",n:"Toilet flapper",c:"Toilet parts",q:"toilet flapper",
+  d:"Rubber seal at the bottom of a gravity tank. A worn flapper is the most common cause of a running toilet.",
+  m:["Flush valve opening size: 2 in. or 3 in.","Toilet brand (some use brand-specific flappers or canisters)"],v:["2 in. universal","3 in. universal","Brand-specific / canister seal"],k:"Fluidmaster, Korky",life:"3–5 years",lvl:"basic"},
+ {id:"fill-valve",n:"Toilet fill valve",c:"Toilet parts",q:"toilet fill valve",
+  d:"Valve on the left side of the tank that refills it after a flush and shuts off at the set level.",
+  m:["Tank height (most universal valves adjust)","Anti-siphon type required by code"],v:["Universal adjustable","Brand-specific"],k:"Fluidmaster, Korky",life:"5–7 years",lvl:"basic"},
+ {id:"wax-ring",n:"Wax ring (toilet seal)",c:"Toilet parts",q:"toilet wax ring",
+  d:"Seal between a floor-mounted toilet and the floor flange.",
+  m:["Standard or extra-thick (for recessed flanges)","With or without plastic horn"],v:["Standard","Extra-thick","Wax-free foam seal"],k:"Oatey, Fluidmaster",life:"Replace every time the toilet is pulled",lvl:"cust"},
+ {id:"closet-bolts",n:"Closet bolts",c:"Toilet parts",q:"toilet closet bolts",
+  d:"Bolts that hold a floor-mounted toilet to the flange.",
+  m:["Length: standard 2-1/4 in.; longer for thick bases","Brass or stainless (not plated steel)"],v:["Standard set","Extra-long set"],k:"Oatey, generic",life:"Replace with wax ring",lvl:"cust"},
+ {id:"carrier-gasket",n:"Wall-hung bowl gasket",c:"Toilet parts",q:"wall hung toilet gasket",
+  d:"Seal between a wall-hung toilet bowl and the carrier fitting in the wall.",
+  m:["Carrier brand (e.g. Zurn, Jay R. Smith, Watts, Josam)","Bowl outlet size"],v:["Rubber gasket","Wax-type gasket"],k:"Zurn, Jay R. Smith, Watts",life:"Replace whenever the bowl is removed",lvl:"pro"},
+ {id:"carrier-bolts",n:"Carrier bolts and nuts",c:"Toilet parts",q:"toilet carrier bolts",
+  d:"Threaded studs, nuts and washers that hold a wall-hung bowl or sink to its in-wall carrier.",
+  m:["Carrier brand","Stud diameter and length"],v:["Bowl studs","Lavatory carrier arms"],k:"Zurn, Jay R. Smith, Watts",life:"Long life; replace if corroded",lvl:"pro"},
+ {id:"urinal-strainer",n:"Urinal strainer",c:"Seals, screens & drain parts",q:"urinal strainer",
+  d:"Removable grate in the urinal outlet that catches debris before it reaches the trap.",
+  m:["Urinal brand and model","Strainer diameter"],v:["China-integrated","Removable plastic or stainless"],k:"Urinal maker",life:"Replace when broken or missing",lvl:"basic"},
+ {id:"wl-cartridge",n:"Waterless urinal cartridge",c:"Seals, screens & drain parts",q:"waterless urinal cartridge",
+  d:"Replaceable trap insert that holds a sealing liquid and blocks sewer odor.",
+  m:["Urinal brand. Cartridges are brand-specific."],v:["Cartridge","Cartridge with sealant"],k:"Falcon, Waterless Co., Sloan",life:"1,500–7,000 uses",lvl:"basic"},
+ {id:"wl-sealant",n:"Waterless urinal sealing liquid",c:"Supplies",q:"waterless urinal sealant",
+  d:"Oil-based liquid that floats on urine in the cartridge to block odor.",
+  m:["Urinal brand"],v:["Bottle refill"],k:"Falcon, Waterless Co.",life:"Top off per maker schedule",lvl:"basic"},
+ {id:"metering-cartridge",n:"Metering faucet cartridge",c:"Faucet & fountain parts",q:"metering faucet cartridge",
+  d:"Self-closing valve inside a push-button faucet. It sets how long the water runs.",
+  m:["Faucet brand and model (on the body or under the button cap)","Bring the old cartridge to compare","Hot, cold or tempered supply"],v:["Adjustable-cycle","Fixed-cycle","Slow-close"],k:"Chicago Faucets, T&S Brass, Symmons, Bradley, Sloan, Zurn",life:"3–5 years",lvl:"cust"},
+ {id:"faucet-cartridge",n:"Faucet cartridge or stem",c:"Faucet & fountain parts",q:"faucet cartridge",
+  d:"Valve inside a handle or lever faucet that controls flow and temperature.",
+  m:["Faucet brand","Spline count on the stem tip","Length and the old part side by side"],v:["Single-lever cartridge","Quarter-turn ceramic","Compression stem"],k:"Chicago Faucets, T&S Brass, Moen, Delta, American Standard",life:"5–10 years",lvl:"basic"},
+ {id:"seat-washer",n:"Seat washers, seats and springs",c:"Faucet & fountain parts",q:"faucet seat washer",
+  d:"Rubber washers and brass seats that seal compression-stem faucets.",
+  m:["Washer size and shape (flat or beveled)","Seat thread size"],v:["Washer assortment","Seat and spring kit"],k:"Danco, generic",life:"2–5 years",lvl:"basic"},
+ {id:"o-rings",n:"O-ring kit",c:"Seals, screens & drain parts",q:"faucet o-ring kit",
+  d:"Rubber rings that seal stems, spouts and cartridges.",
+  m:["Inside diameter and thickness (measure or bring the old one)"],v:["Assortment","Exact-size pack"],k:"Danco, generic",life:"Replace when leaking",lvl:"basic"},
+ {id:"aerator",n:"Faucet aerator",c:"Faucet & fountain parts",q:"faucet aerator",
+  d:"Screen at the spout tip that shapes the stream and limits flow.",
+  m:["Male or female thread","Flow rate: 0.5 gpm for public lavatories","Vandal-resistant (needs a key) for student restrooms"],v:["0.5 gpm vandal-resistant","1.0–1.5 gpm standard","Spray outlet"],k:"Neoperl, Chicago Faucets, T&S",life:"1–3 years (clean yearly)",lvl:"basic"},
+ {id:"inlet-screen",n:"Inlet or filter screen",c:"Seals, screens & drain parts",q:"inlet filter screen",
+  d:"Fine mesh screen at a valve, solenoid or showerhead inlet that catches grit.",
+  m:["The fixture or valve it belongs to"],v:["Solenoid screen","Pressure-assist inlet screen","Showerhead screen"],k:"Matches fixture maker",life:"Clean as needed",lvl:"basic"},
+ {id:"solenoid",n:"Solenoid valve / operator",c:"Electronic parts",q:"sensor faucet solenoid valve",
+  d:"Electric valve that opens when the sensor detects a user. It's used in sensor faucets and flush valves.",
+  m:["Fixture brand and model","Voltage: battery (6 V) or hard-wired (24 VAC)","Latching or non-latching"],v:["Faucet solenoid","Flush valve operator"],k:"Sloan, Zurn, Chicago Faucets, T&S",life:"5–10 years",lvl:"cust"},
+ {id:"sensor-module",n:"Sensor module",c:"Electronic parts",q:"sensor flushometer module",
+  d:"Electronic eye and control board that triggers a sensor faucet or flush valve.",
+  m:["Brand and model of the fixture","Battery or hard-wired","Retrofit (top-mount) or built-in"],v:["Flush valve sensor","Faucet sensor","Retrofit kit"],k:"Sloan, Zurn, American Standard, TOTO",life:"8–12 years",lvl:"cust"},
+ {id:"batteries",n:"Batteries",c:"Electronic parts",q:"lithium batteries CR-P2",
+  d:"Power for battery-operated sensor faucets and flush valves.",
+  m:["Read the label in the battery compartment: common types are AA, C, 9V and CR-P2 lithium"],v:["AA","C","CR-P2 lithium","9V"],k:"Any brand",life:"2–4 years",lvl:"basic"},
+ {id:"slip-washers",n:"Slip-joint washers",c:"Seals, screens & drain parts",q:"slip joint washer",
+  d:"Tapered washers that seal P-trap and tailpiece connections under sinks.",
+  m:["Pipe size: 1-1/4 in. lavatory, 1-1/2 in. kitchen and classroom sinks","Rubber or nylon"],v:["1-1/4 in.","1-1/2 in."],k:"Generic",life:"Replace when the trap is opened",lvl:"basic"},
+ {id:"supply-line",n:"Braided supply line",c:"Seals, screens & drain parts",q:"braided faucet supply line",
+  d:"Flexible hose from the shutoff stop to a faucet or toilet.",
+  m:["Length","End connections (3/8 in. compression, 1/2 in. FIP, 7/8 in. ballcock)"],v:["Faucet line","Toilet line"],k:"Fluidmaster, BrassCraft",life:"5–10 years",lvl:"basic"},
+ {id:"hose-washer",n:"Hose washer",c:"Seals, screens & drain parts",q:"hose washer",
+  d:"Flat washer that seals a hose to a service-sink faucet.",m:["Standard 3/4 in. garden-hose thread"],v:["Rubber","Screen washer"],k:"Generic",life:"1–2 years",lvl:"basic"},
+ {id:"shower-cartridge",n:"Shower valve cartridge",c:"Faucet & fountain parts",q:"shower valve cartridge",
+  d:"Pressure-balance or thermostatic cartridge that controls shower flow and temperature.",
+  m:["Valve brand and model (on the trim plate or valve body)","Pressure-balance or thermostatic"],v:["Pressure-balance","Thermostatic","Metering (push-button) shower"],k:"Symmons, Powers, Bradley, Moen",life:"5–8 years",lvl:"cust"},
+ {id:"fountain-valve",n:"Drinking fountain valve cartridge",c:"Faucet & fountain parts",q:"drinking fountain valve cartridge",
+  d:"Push-button valve and stream regulator inside a drinking fountain.",
+  m:["Fountain brand and model (on the label under the basin or on the chiller)"],v:["Push-button valve","Regulator"],k:"Elkay, Halsey Taylor, Oasis",life:"5–10 years",lvl:"cust"},
+ {id:"fountain-filter",n:"Bottle filler filter",c:"Faucet & fountain parts",q:"bottle filler filter",
+  d:"Water filter cartridge in bottle-filling stations.",
+  m:["Fountain brand and model","Filter model printed on the old cartridge"],v:["Standard filter","Lead-reduction filter"],k:"Elkay, Halsey Taylor, Oasis",life:"About 3,000 gallons or the indicator light",lvl:"basic"},
+ {id:"descaler",n:"Urinal descaler",c:"Supplies",q:"urinal descaler",
+  d:"Acid-based cleaner that dissolves urine scale in traps and drain lines.",
+  m:["Use only district-approved chemicals","Safe for the pipe material"],v:["Liquid","Gel"],k:"Various",life:"Consumable",lvl:"basic"},
+ {id:"thread-tape",n:"Thread seal tape",c:"Supplies",q:"thread seal tape",
+  d:"PTFE tape for sealing threaded joints like shower arms.",m:["Standard or heavy-duty"],v:["White (water)"],k:"Generic",life:"Consumable",lvl:"basic"}
+];
+const PALIAS={"Diaphragm or piston kit":"fv-rebuild","Rebuild kit (correct gpf)":"fv-rebuild","Diaphragm kit":"fv-rebuild","Urinal diaphragm kit":"fv-rebuild",
+ "Relief valve":"relief-valve","Inside cover gasket":"inside-cover","Handle repair kit":"handle-kit","Vacuum breaker kit":"vacuum-breaker",
+ "Spud coupling and gasket":"spud","Spud gasket":"spud","Bowl-to-carrier gasket":"carrier-gasket","Carrier bolts and nuts":"carrier-bolts",
+ "Batteries":"batteries","Solenoid operator":"solenoid","Solenoid":"solenoid","Sensor module":"sensor-module",
+ "Flush cartridge":"pa-cartridge","Cartridge seal kit":"pa-cartridge","Inlet screen":"inlet-screen","Filter screen":"inlet-screen","Head screen":"inlet-screen",
+ "Wax ring":"wax-ring","Closet bolts":"closet-bolts","Flapper":"flapper","Fill valve":"fill-valve","Strainer":"urinal-strainer","Descaler":"descaler",
+ "Cartridge":"wl-cartridge","Sealing liquid":"wl-sealant","Metering cartridge":"metering-cartridge","Vandal-resistant aerator (0.5 gpm)":"aerator","Aerator":"aerator",
+ "Cartridge or stem":"faucet-cartridge","Seat washer":"seat-washer","Seats and springs":"seat-washer","O-ring kit":"o-rings","Slip washers":"slip-washers",
+ "Braided supply line":"supply-line","Hose washer":"hose-washer","Thread tape":"thread-tape","Shower valve cartridge":"shower-cartridge",
+ "Valve cartridge":"fountain-valve","Filter cartridge":"fountain-filter"};
+const pById=id=>PARTS.find(p=>p.id===id);
+const storeLinks=q=>{q=encodeURIComponent(q);return `<a href="https://www.homedepot.com/s/${q}" target="_blank" rel="noopener">Home Depot</a><a href="https://www.uline.com/Product/AdvSearchResult?keywords=${q}" target="_blank" rel="noopener">Uline</a>`};
+// where each part is used: [{g, problem index}]
+const PUSE={};
+// ---- futuristic UI bits ----
+const QUICK=[["Running","runs"],["Leaking","leak"],["Clogged","clog"],["Odor","odor"],["Low pressure","low"],["Won't shut off","shut off"]];
+const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON={
+ "Toilets":SV('<rect x="5" y="3" width="11" height="6" rx="1.5"/><path d="M4 11h15a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z"/><path d="M9 17l-1 4h7l-1-4"/>'),
+ "Urinals":SV('<path d="M8 3h8a2 2 0 0 1 2 2v7a6 6 0 0 1-12 0V5a2 2 0 0 1 2-2z"/><path d="M9 7h6"/><circle cx="12" cy="13" r="1.2"/><path d="M12 18v3"/>'),
+ "Faucets & sinks":SV('<path d="M5 8h8a3 3 0 0 1 3 3v1"/><path d="M9 5h4"/><path d="M11 5v3"/><path d="M16 15v.01M16 18v.01"/><path d="M3 21h18"/><path d="M4 17h16v4H4z" stroke-opacity=".55"/>'),
+ "Showers":SV('<path d="M4 20V8a4 4 0 0 1 4-4h2"/><path d="M10 4l6 6"/><path d="M13 7l4.5-1.5L19 10l-6 3z"/><path d="M14 16v.01M17 15v.01M15 19v.01M18 18v.01M20 14v.01"/>'),
+ "Fountains":SV('<path d="M4 14h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M8 14c0-5 3-8 7-8 2 0 3 1 3 2"/><path d="M18 8v.01M19.5 10.5v.01"/>')
+};
+function updateHud(){
+  const set=(id,v,alert)=>{const el=document.getElementById(id);if(el){el.textContent=v;el.classList.toggle("alert",!!alert)}};
+  if(SCHOOLS&&SCHOOLS.length){set("st-sch",SCHOOLS.length.toLocaleString());set("st-bath",SCHOOLS.reduce((a,s)=>a+(s.br||0),0).toLocaleString())}
+  if(MODELS&&MODELS.length)set("st-mod",MODELS.length.toLocaleString());
+  if(INVSTATE==="ok"||INVSTATE==="cached"){const n=INV.filter(it=>statusOf(it)[0]!=="ok").length;set("st-low",String(n),n>0)}
+  else if(INVSTATE==="off"||INVSTATE==="error")set("st-low","—");
+}
+document.addEventListener("keydown",e=>{
+  if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey)return;
+  const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
+  const s=document.getElementById("fq")||document.querySelector("main .search input[type=search]");
+  if(s){e.preventDefault();s.focus()}
+});
+const GMAP={};GUIDES.forEach(g=>g.doe.forEach(d=>(GMAP[d]=GMAP[d]||[]).push(g.id)));
+GUIDES.forEach(g=>g.problems.forEach((p,i)=>p.p.forEach(x=>{const id=PALIAS[x];if(id)(PUSE[id]=PUSE[id]||[]).push([g,i])})));
+const gById=id=>GUIDES.find(g=>g.id===id);
+const BORO={K:"Brooklyn",M:"Manhattan",X:"Bronx",Q:"Queens",R:"Staten Island"};
+let SCHOOLS=null,MODELS=null;
+async function loadData(){
+  if(SCHOOLS)return;
+  try{
+    const [s,m]=await Promise.all([fetch("schools.json").then(r=>r.json()),fetch("models.json").then(r=>r.json())]);
+    SCHOOLS=s;MODELS=m;
+  }catch(e){SCHOOLS=[];MODELS=[];}
+}
+let V=document.getElementById("view");
+let state={view:"fixtures",q:"",sq:"",sb:"",mq:"",mt:""};
+
+function tabs(v){document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===v))}
+
+function renderFixtures(){
+  tabs("fixtures");
+  const cats=[...new Set(GUIDES.map(g=>g.cat))];
+  V.innerHTML=`
+  <section class="hero">
+    <div class="hero-main">
+      <h2 class="hero-title">What needs fixing?</h2>
+      <p class="hero-sub">Search a symptom or pick a fixture for step-by-step repairs, the parts to bring, and when to replace instead.</p>
+      <div class="cmd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="fq" type="search" placeholder="Describe the problem: running, leak, clogged, odor…" value="${esc(state.q)}" aria-label="Search problems" autocomplete="off">
+        <kbd>/ to search</kbd>
+      </div>
+      <div class="quick" aria-label="Common problems">${QUICK.map(([l,q])=>`<button class="qchip" data-q="${q}" aria-pressed="${state.q===q}">${l}</button>`).join("")}</div>
+    </div>
+    <aside class="hud" aria-label="At a glance">
+      <h3><i></i>At a glance</h3>
+      <div class="hrow"><span>Repair guides</span><b>${GUIDES.length}</b></div>
+      <div class="hrow"><span>Part types</span><b>${PARTS.length}</b></div>
+      <div class="hrow"><span>School buildings</span><b id="st-sch">…</b></div>
+      <div class="hrow"><span>Student bathrooms</span><b id="st-bath">…</b></div>
+      <div class="hrow"><span>Certified models</span><b id="st-mod">…</b></div>
+      <div class="hrow"><span>Stock needing reorder</span><b id="st-low">…</b></div>
+    </aside>
+  </section>
+  <div class="legend">Who can do it: ${chip("basic")} any staff with basic tools ${chip("cust")} custodial / maintenance staff ${chip("pro")} licensed plumber or trades</div>
+  <div id="fres"></div>`;
+  const inp=V.querySelector("#fq");
+  const draw=()=>{
+    const q=state.q.trim().toLowerCase();const out=V.querySelector("#fres");
+    if(q){
+      const hits=[];GUIDES.forEach(g=>g.problems.forEach((p,i)=>{const t=(g.name+" "+p.s+" "+p.c+" "+p.f.join(" ")).toLowerCase();if(q.split(/\s+/).every(w=>t.includes(w)))hits.push([g,p,i])}));
+      out.innerHTML=`<h2 class="sec">${hits.length} matching problem${hits.length===1?"":"s"}</h2><div class="hits">${hits.map(([g,p,i])=>`<button class="hit" data-g="${g.id}" data-p="${i}"><b>${esc(p.s)}</b><small>${esc(g.name)}</small>${chip(p.lvl)}</button>`).join("")||'<p class="hint">No match. Try a simpler word like leak, runs, clog, smell or pressure.</p>'}</div>`;
+    }else{
+      out.innerHTML=cats.map(c=>`<section><h2 class="sec">${c}</h2><div class="grid">${GUIDES.filter(g=>g.cat===c).map(g=>`<button class="card" data-g="${g.id}"><span class="ico">${ICON[g.cat]||""}</span><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p><div class="meta">${g.problems.length} problems covered</div></button>`).join("")}</div></section>`).join("");
+    }
+  };
+  const syncQuick=()=>V.querySelectorAll(".qchip").forEach(b=>b.setAttribute("aria-pressed",String(state.q===b.dataset.q)));
+  inp.addEventListener("input",()=>{state.q=inp.value;syncQuick();draw()});
+  V.querySelectorAll(".qchip").forEach(b=>b.addEventListener("click",()=>{
+    state.q=state.q===b.dataset.q?"":b.dataset.q;inp.value=state.q;syncQuick();draw();
+  }));
+  updateHud();
+  draw();
+}
+
+function renderGuide(id,openIdx){
+  const g=gById(id);if(!g){location.hash="";return}
+  tabs("fixtures");
+  const models=MODELS?MODELS.filter(m=>g.doe.includes(m[1])).length:0;
+  V.innerHTML=`
+  <button class="back" id="bk">&larr; All fixtures</button>
+  <div class="ghead"><span class="chip tag">${esc(g.cat)}</span><h2>${esc(g.name)}</h2><p>${esc(g.blurb)}</p></div>
+  <div class="facts">
+    <div class="fact"><h4>How to identify it</h4><p>${esc(g.identify)}</p></div>
+    <div class="fact"><h4>Tools &amp; parts to bring</h4><ul>${g.tools.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div class="fact"><h4>Typical life</h4><p>${esc(g.life)}</p>${g.doe.length?`<p style="margin-top:8px"><button class="linkbtn" id="seemodels">See ${models||""} certified models &rarr;</button></p>`:""}</div>
+  </div>
+  <div class="safety"><strong>Before you start</strong><ul>${g.safety.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+  <section><h2 class="sec">Fix &amp; repair</h2><div style="display:grid;gap:10px">
+  ${g.problems.map((p,i)=>`<details class="prob" id="p${i}" ${i===openIdx?"open":""}><summary><h3>${esc(p.s)}</h3>${chip(p.lvl)}</summary><div class="pbody">
+    <div><h5>Likely cause</h5>${esc(p.c)}</div>
+    <div><h5>Steps</h5><ol>${p.f.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+    ${p.t?`<div class="tech"><h5>Technical detail</h5>${esc(p.t)}</div>`:""}
+    ${p.p.length?`<div><h5>Parts · shop</h5><div class="parts">${p.p.map(x=>{const pid=PALIAS[x];return `<div class="part">${pid?`<a class="pname" href="#pt-${pid}" title="Part details: how to match the right one">${esc(x)}</a>`:`<span>${esc(x)}</span>`}${storeLinks(partQuery(g,x))}</div>`}).join("")}</div></div>`:""}
+  </div></details>`).join("")}
+  </div></section>
+  <section class="replace"><h2 class="sec" style="color:var(--pro)">Replace instead of repair when</h2><ul>${g.replace.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></section>`;
+  V.querySelector("#bk").onclick=()=>{location.hash="";};
+  const sm=V.querySelector("#seemodels");if(sm)sm.onclick=()=>{state.mt=g.doe[0];state.mq="";location.hash="models"};
+  if(openIdx!=null){const el=V.querySelector("#p"+openIdx);el&&el.scrollIntoView({block:"center"})}else window.scrollTo(0,0);
+}
+
+function renderParts(){
+  tabs("parts");
+  V.innerHTML=`<div class="search"><input id="pq" type="search" placeholder="Search a part, like cartridge, gasket, flapper or solenoid" value="${esc(state.pq||"")}" aria-label="Search parts">
+  <select id="pc" aria-label="Part category"><option value="">All categories</option>${PCAT.map(c=>`<option ${state.pc===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <p class="hint">Every part type used in the repair guides. Open a part to see what to read off the fixture so you buy the right one, which fixtures use it, and store links.</p>
+  <div id="pres"></div>`;
+  const draw=()=>{
+    const ws=(state.pq||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const r=PARTS.filter(p=>(!state.pc||p.c===state.pc)&&ws.every(w=>(p.n+" "+p.d+" "+p.v.join(" ")+" "+p.k).toLowerCase().includes(w)));
+    V.querySelector("#pres").innerHTML=`<h2 class="sec">${r.length} part types</h2>
+    <div class="tbl"><table class="stack"><thead><tr><th>Part</th><th>Category</th><th>Used in</th><th>Typical life</th><th>Who</th><th>Shop</th></tr></thead><tbody>
+    ${r.map(p=>{const used=[...new Set((PUSE[p.id]||[]).map(([g])=>g.name.replace(/ \(.*\)/,"")))];return `<tr class="click" data-pt="${p.id}"><td><b>${esc(p.n)}</b></td><td>${esc(p.c)}</td><td>${esc(used.join(", "))}</td><td>${esc(p.life)}</td><td>${chip(p.lvl)}</td><td><div class="part shop">${storeLinks(p.q)}</div></td></tr>`}).join("")}
+    </tbody></table></div>`;
+  };
+  V.querySelector("#pq").addEventListener("input",e=>{state.pq=e.target.value;draw()});
+  V.querySelector("#pc").addEventListener("change",e=>{state.pc=e.target.value;draw()});
+  V.addEventListener("click",e=>{if(e.target.closest("a"))return;const tr=e.target.closest("tr[data-pt]");if(tr)location.hash="pt-"+tr.dataset.pt});
+  draw();
+}
+
+function renderPart(id){
+  tabs("parts");
+  const p=pById(id);if(!p){location.hash="parts";return}
+  const uses=PUSE[p.id]||[];
+  V.innerHTML=`<button class="back" id="bk">&larr; All parts</button>
+  <div class="ghead"><span class="chip tag">${esc(p.c)}</span><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p><div>${chip(p.lvl)}</div></div>
+  <div class="facts">
+    <div class="fact"><h4>To get the right one, check</h4><ul>${p.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="fact"><h4>Common versions</h4><ul>${p.v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="fact"><h4>Makers &amp; life</h4><p>${esc(p.k)}</p><p style="margin-top:8px;color:var(--muted)">Typical life: ${esc(p.life)}</p></div>
+  </div>
+  <section><h2 class="sec">In stock</h2><div id="pstock"></div></section>
+  <section><h2 class="sec">Shop</h2><div class="part shop big"><span>${esc(p.q)}</span>${storeLinks(p.q)}</div></section>
+  <section><h2 class="sec">Used to fix</h2><div class="hits">${uses.map(([g,i])=>`<button class="hit" data-g="${g.id}" data-p="${i}"><b>${esc(g.problems[i].s)}</b><small>${esc(g.name)}</small>${chip(g.problems[i].lvl)}</button>`).join("")||'<p class="hint">Not referenced by a guide yet.</p>'}</div></section>`;
+  V.querySelector("#bk").onclick=()=>{location.hash="parts"};
+  drawPartStock(p.id);
+  window.scrollTo(0,0);
+}
+
+// ---- Shared stock (db capability) ----
+let DB=null,USER=null,ME=null,CANW=null,INV=[],INVSTATE="loading",INVERR="";
+let ASSETS=null;const PHOTOURL={};
+const photoSrc=id=>PHOTOURL[id]||"/_blob/"+id;
+const isAssetId=v=>typeof v==="string"&&/^[0-9a-f]{32}$/i.test(v);
+function thumb(it,cls){return isAssetId(it.photo)?`<button class="thumbbtn ${cls||""}" data-photo="${it.photo}" aria-label="View photo of where it's kept"><img class="thumb" src="${esc(photoSrc(it.photo))}" alt="Where it's kept" loading="lazy"></button>`:""}
+// shrink phone photos before upload (long edge 1600px, JPEG)
+// decode with createImageBitmap, or through an <img> (iPhone Safari decodes HEIC photos this way)
+async function decodeImage(file){
+  if(window.createImageBitmap){try{const b=await createImageBitmap(file);return{src:b,w:b.width,h:b.height}}catch(e){}}
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image();img.decoding="async";
+    await new Promise((ok,bad)=>{img.onload=ok;img.onerror=bad;img.src=url});
+    return{src:img,w:img.naturalWidth,h:img.naturalHeight,url};
+  }catch(e){URL.revokeObjectURL(url);return null}
+}
+const SAFE_IMG=/^image\/(jpeg|png|webp|gif)$/;
+async function shrinkImage(file){
+  const d=await decodeImage(file);
+  if(!d||!d.w||!d.h){if(SAFE_IMG.test(file.type))return file;const e=new Error("unreadable");e.code="unsupported_type";throw e}
+  try{
+    const s=Math.min(1,1600/Math.max(d.w,d.h));
+    if(s===1&&file.size<1.5e6&&SAFE_IMG.test(file.type))return file;
+    const c=document.createElement("canvas");c.width=Math.max(1,Math.round(d.w*s));c.height=Math.max(1,Math.round(d.h*s));
+    c.getContext("2d").drawImage(d.src,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",0.82));
+    if(b&&b.size)return b;
+  }finally{if(d.url)URL.revokeObjectURL(d.url);if(d.src&&d.src.close)d.src.close()}
+  if(SAFE_IMG.test(file.type))return file;
+  const e=new Error("unreadable");e.code="unsupported_type";throw e;
+}
+function assetErr(e){
+  const c=e&&e.code;
+  if(c==="too_large")return "That photo is too large. Try a smaller one.";
+  if(c==="unsupported_type")return "That photo couldn't be read. Choose a JPEG or PNG photo, or take a new one.";
+  if(c==="quota_or_state")return "Photo storage is full. Delete old items with photos, then try again.";
+  if(c==="rate_limited")return "Too many uploads at once. Wait a moment and try again.";
+  if(c==="not_granted"||c==="capability_disabled")return "You don't have permission to upload photos here.";
+  return "The photo couldn't be uploaded. Check your connection and try again.";
+}
+const pend={};
+const qtyOf=it=>Math.max(0,(it.qty||0)+((pend[it.id]&&pend[it.id].delta)||0));
+const statusOf=it=>{const q=qtyOf(it);return q===0?["out","Out"]:q<=(it.min||0)?["low","Low"]:["ok","OK"]};
+function locLabel(loc){const s=SCHOOLS&&SCHOOLS.find(x=>x.id===loc);return s?`${s.id} · ${s.n}`:loc}
+function fmtDate(t){try{return new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"})}catch(e){return ""}}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},4500)}
+function errMsg(e){
+  const c=e&&e.code;
+  if(c==="quota_exceeded")return "The stock list is full. Delete items you no longer track, then try again.";
+  if(c==="invalid_argument"){CANW=false;refreshInv();return "You don't have permission to change stock. Ask the page owner for Contributor access."}
+  if(c==="revoked")return "Your access to this page changed. Reload to continue.";
+  return "Couldn't save the change. Check your connection and try again.";
+}
+async function initDb(){
+  try{DB=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){DB=null}
+  if(!DB){INVSTATE="off";refreshInv();initFavs();return}
+  window.claude.use("assets").then(a=>{ASSETS=a||null;refreshInv()},()=>{ASSETS=null});
+  try{USER=await window.claude.use("user")}catch(e){USER=null}
+  if(USER){ME=await USER.id();CANW=await USER.can("data.write")}
+  initFavs();
+  const timer=setTimeout(()=>{if(INVSTATE==="loading"){INVSTATE="slow";refreshInv()}},10000);
+  DB.collection("inventory").onSnapshot(s=>{
+    if(!s.metadata.fromCache)clearTimeout(timer);
+    INV=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+    INVSTATE=s.metadata.fromCache?"cached":"ok";refreshInv();
+  },e=>{clearTimeout(timer);INVSTATE="error";INVERR=e.code;refreshInv()});
+}
+function refreshInv(){
+  const h=location.hash.slice(1);
+  const pw=document.getElementById("f-photo-wrap");if(pw)pw.hidden=!ASSETS;
+  updateHud();
+  if(h==="stock"&&document.getElementById("ires"))drawStock();
+  if(h.startsWith("pt-")&&document.getElementById("pstock"))drawPartStock(h.slice(3));
+}
+function bump(id,d){
+  const it=INV.find(x=>x.id===id);if(!it)return;
+  const p=pend[id]||(pend[id]={delta:0});
+  p.delta+=d;if((it.qty||0)+p.delta<0)p.delta=-(it.qty||0);
+  clearTimeout(p.timer);p.timer=setTimeout(()=>flush(id),700);drawStock();
+}
+async function flush(id){
+  const p=pend[id];if(!p)return;
+  if(p.busy){p.timer=setTimeout(()=>flush(id),400);return}
+  const it=INV.find(x=>x.id===id);const d=p.delta;
+  if(!d||!it){delete pend[id];drawStock();return}
+  p.busy=true;p.delta=0;
+  const q=Math.max(0,(it.qty||0)+d);const t=Date.now();
+  const hist=[{t,by:ME,d,q}].concat(Array.isArray(it.hist)?it.hist:[]).slice(0,15);
+  try{await DB.doc("inventory/"+id).update({qty:q,hist,at:t,by:ME})}catch(e){toast(errMsg(e))}
+  p.busy=false;if(!p.delta)delete pend[id];drawStock();
+}
+
+function stockNotice(){
+  if(INVSTATE==="off")return `<div class="safety"><strong>Stock tracking isn't available here.</strong> Open the published page while signed in to Claude to see and update the shared stock list.</div>`;
+  if(INVSTATE==="error")return `<div class="safety"><strong>The stock list couldn't load.</strong> Reload the page to try again.</div>`;
+  if(INVSTATE==="loading")return `<p class="hint">Loading the stock list…</p>`;
+  if(INVSTATE==="slow")return `<div class="safety"><strong>The stock list can't be reached yet.</strong> It will appear when the connection comes back.</div>`;
+  if(CANW===false)return `<p class="hint">You can view stock but not change it. Ask the page owner for Contributor access to update counts.</p>`;
+  return "";
+}
+
+function renderStock(){
+  tabs("stock");
+  const canEdit=DB&&CANW!==false;
+  V.innerHTML=`
+  <div class="ghead"><h2>Parts stock</h2><p>Shared stock list for the whole team. Counts update live for everyone who has this page open. Use the − and + buttons as parts go out and come in.</p></div>
+  <div id="inotice">${stockNotice()}</div>
+  ${canEdit?`<details class="prob addform" id="addbox"><summary><h3 id="formtitle">Add a stock item</h3></summary>
+  <form id="iform" class="pbody iform" autocomplete="off">
+    <label>Building or location<input id="f-loc" list="schoollist" required placeholder="Building ID like K001, or Shop"></label>
+    <label>Part type<select id="f-part" required><option value="">Choose a part type</option>${PCAT.map(c=>`<optgroup label="${c}">${PARTS.filter(p=>p.c===c).map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+    <label class="wide">Exact part, brand or model<input id="f-desc" maxlength="120" placeholder="e.g. Sloan Royal 1.6 gpf diaphragm kit"></label>
+    <label>On hand<input id="f-qty" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" value="0" required></label>
+    <label>Reorder at<input id="f-min" type="number" inputmode="numeric" pattern="[0-9]*" min="0" step="1" value="1" required></label>
+    <label>Bin or shelf<input id="f-bin" maxlength="40" placeholder="e.g. Basement shop, shelf B"></label>
+    <div class="wide photofield" id="f-photo-wrap" ${ASSETS?"":"hidden"}>
+      <span class="flabel">Photo of where it's kept</span>
+      <div class="photorow">
+        <img id="f-prev" class="prev" alt="Selected photo" hidden>
+        <div class="photoctl">
+          <label class="btn filebtn" for="f-photo">Choose or take photo</label>
+          <input id="f-photo" type="file" accept="image/*" class="vh">
+          <button type="button" class="btn small" id="f-photo-clear" hidden>Remove photo</button>
+          <span class="sub" id="f-photo-note">Snap the shelf, cabinet or room so others can find it.</span>
+        </div>
+      </div>
+    </div>
+    <div class="formbtns"><button type="submit" class="btn primary" id="f-save">Add item</button><button type="button" class="btn" id="f-cancel" hidden>Cancel edit</button></div>
+  </form></details>
+  <datalist id="schoollist">${(SCHOOLS||[]).map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join("")}</datalist>`:""}
+  <div class="search">
+    <input id="iq" type="search" placeholder="Search stock by part, model or bin" value="${esc(state.iq||"")}" aria-label="Search stock">
+    <select id="iloc" aria-label="Location"></select>
+    <select id="ipart" aria-label="Part type"><option value="">All part types</option>${PARTS.map(p=>`<option value="${p.id}" ${state.ip===p.id?"selected":""}>${esc(p.n)}</option>`).join("")}</select>
+    <label class="check"><input type="checkbox" id="ilow" ${state.ilow?"checked":""}> Needs reorder</label>
+  </div>
+  <div id="ires"></div>`;
+  V.querySelector("#iq").addEventListener("input",e=>{state.iq=e.target.value;drawStock()});
+  V.querySelector("#iloc").addEventListener("change",e=>{state.iloc=e.target.value;drawStock()});
+  V.querySelector("#ipart").addEventListener("change",e=>{state.ip=e.target.value;drawStock()});
+  V.querySelector("#ilow").addEventListener("change",e=>{state.ilow=e.target.checked;drawStock()});
+  const f=V.querySelector("#iform");
+  if(f){
+    if(state.ip)f.querySelector("#f-part").value=state.ip;
+    f.addEventListener("submit",async e=>{
+      e.preventDefault();
+      const rawLoc=f.querySelector("#f-loc").value.trim();
+      const up=rawLoc.toUpperCase();const loc=SCHOOLS.some(s=>s.id===up)?up:rawLoc;
+      const body={loc,part:f.querySelector("#f-part").value,desc:f.querySelector("#f-desc").value.trim(),
+        qty:Math.max(0,parseInt(f.querySelector("#f-qty").value,10)||0),min:Math.max(0,parseInt(f.querySelector("#f-min").value,10)||0),
+        bin:f.querySelector("#f-bin").value.trim(),at:Date.now(),by:ME};
+      if(!body.loc||!body.part)return;
+      const btn=f.querySelector("#f-save");btn.disabled=true;
+      const cur=state.editId?INV.find(x=>x.id===state.editId):null;
+      let photo=cur&&isAssetId(cur.photo)?cur.photo:null,oldPhoto=null;
+      if(state.photoFile&&ASSETS){
+        btn.textContent="Uploading photo…";
+        try{
+          const blob=await shrinkImage(state.photoFile);
+          const type=SAFE_IMG.test(blob.type)?blob.type:"image/jpeg";
+          const r=await ASSETS.upload(blob,{type});
+          PHOTOURL[r.id]=r.url;oldPhoto=photo;photo=r.id;
+        }catch(err){toast(assetErr(err));btn.disabled=false;btn.textContent=state.editId?"Save changes":"Add item";return}
+      }else if(state.photoClear){oldPhoto=photo;photo=null}
+      body.photo=photo;
+      try{
+        if(state.editId){
+          const it=cur;
+          const hist=[{t:body.at,by:ME,d:body.qty-(it?it.qty||0:0),q:body.qty,a:"edit"}].concat(it&&Array.isArray(it.hist)?it.hist:[]).slice(0,15);
+          await DB.doc("inventory/"+state.editId).update(Object.assign(body,{hist}));toast("Item updated.");
+        }else{
+          await DB.collection("inventory").add(Object.assign(body,{hist:[{t:body.at,by:ME,d:body.qty,q:body.qty,a:"add"}]}));toast("Item added.");
+        }
+        if(oldPhoto&&ASSETS)ASSETS.delete(oldPhoto).catch(()=>{});
+        resetForm();
+      }catch(err){toast(errMsg(err))}
+      btn.disabled=false;btn.textContent=state.editId?"Save changes":"Add item";
+    });
+    f.querySelector("#f-cancel").onclick=resetForm;
+    f.querySelector("#f-photo").addEventListener("change",e=>{
+      const file=e.target.files&&e.target.files[0];if(!file)return;
+      state.photoFile=file;state.photoClear=false;showPreview(URL.createObjectURL(file));
+    });
+    f.querySelector("#f-photo-clear").onclick=()=>{state.photoFile=null;state.photoClear=true;f.querySelector("#f-photo").value="";showPreview(null)};
+  }
+  V.addEventListener("click",onStockClick);
+  drawStock();
+}
+function showPreview(src){
+  const p=document.getElementById("f-prev"),c=document.getElementById("f-photo-clear");if(!p)return;
+  if(src){p.src=src;p.hidden=false;c.hidden=false}else{p.removeAttribute("src");p.hidden=true;c.hidden=true}
+}
+function resetForm(){
+  const f=document.getElementById("iform");if(!f)return;
+  f.reset();state.editId=null;state.photoFile=null;state.photoClear=false;showPreview(null);
+  document.getElementById("formtitle").textContent="Add a stock item";
+  f.querySelector("#f-save").textContent="Add item";f.querySelector("#f-cancel").hidden=true;
+  if(state.ip)f.querySelector("#f-part").value=state.ip;
+}
+function startEdit(id){
+  const it=INV.find(x=>x.id===id);const f=document.getElementById("iform");if(!it||!f)return;
+  state.editId=id;state.photoFile=null;state.photoClear=false;f.querySelector("#f-photo").value="";
+  showPreview(isAssetId(it.photo)?photoSrc(it.photo):null);
+  f.querySelector("#f-loc").value=it.loc||"";f.querySelector("#f-part").value=it.part||"";f.querySelector("#f-desc").value=it.desc||"";
+  f.querySelector("#f-qty").value=qtyOf(it);f.querySelector("#f-min").value=it.min||0;f.querySelector("#f-bin").value=it.bin||"";
+  document.getElementById("formtitle").textContent="Edit stock item";
+  f.querySelector("#f-save").textContent="Save changes";f.querySelector("#f-cancel").hidden=false;
+  const box=document.getElementById("addbox");box.open=true;box.scrollIntoView({block:"start"});
+}
+async function onStockClick(e){
+  const b=e.target.closest("button[data-act]");if(!b)return;
+  const id=b.dataset.id,act=b.dataset.act;
+  if(act==="dec")bump(id,-1);
+  else if(act==="inc")bump(id,1);
+  else if(act==="edit")startEdit(id);
+  else if(act==="del"){state.confirmDel=id;drawStock()}
+  else if(act==="nodel"){state.confirmDel=null;drawStock()}
+  else if(act==="yesdel"){state.confirmDel=null;const it=INV.find(x=>x.id===id);
+    try{await DB.doc("inventory/"+id).delete();toast("Item deleted.");
+      if(it&&isAssetId(it.photo)&&ASSETS)ASSETS.delete(it.photo).catch(()=>{});
+    }catch(err){toast(errMsg(err))}}
+}
+async function drawStock(){
+  const box=document.getElementById("ires");if(!box)return;
+  const n=document.getElementById("inotice");if(n)n.innerHTML=stockNotice();
+  if(INVSTATE==="off"||INVSTATE==="error"||INVSTATE==="loading"){box.innerHTML="";return}
+  const locSel=document.getElementById("iloc");
+  if(locSel){const locs=[...new Set(INV.map(i=>i.loc).filter(Boolean))].sort();
+    locSel.innerHTML=`<option value="">All locations</option>`+locs.map(l=>`<option value="${esc(l)}" ${state.iloc===l?"selected":""}>${esc(locLabel(l))}</option>`).join("");}
+  const ws=(state.iq||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const rows=INV.filter(it=>(!state.iloc||it.loc===state.iloc)&&(!state.ip||it.part===state.ip)&&(!state.ilow||statusOf(it)[0]!=="ok")
+    &&ws.every(w=>((pById(it.part)||{}).n+" "+it.desc+" "+it.bin+" "+locLabel(it.loc)).toLowerCase().includes(w)))
+    .sort((a,b)=>{const r={out:0,low:1,ok:2};return r[statusOf(a)[0]]-r[statusOf(b)[0]]||String(a.loc).localeCompare(String(b.loc))});
+  const low=INV.filter(it=>statusOf(it)[0]!=="ok").length;
+  const canEdit=DB&&CANW!==false;
+  if(!INV.length){box.innerHTML=`<div class="empty"><b>No stock items yet.</b><span>${canEdit?"Open “Add a stock item” above to record the first part your team keeps on hand.":"Stock items your team adds will appear here."}</span></div>`;return}
+  let names={};
+  const ids=[...new Set(rows.map(r=>r.by).filter(Boolean))];
+  if(USER&&ids.length){try{names=await USER.profiles(ids)}catch(e){names={}}}
+  box.innerHTML=`<h2 class="sec">${rows.length} of ${INV.length} items · <span class="lowcount">${low} need reorder</span>${INVSTATE==="cached"?" · showing saved copy":""}</h2>
+  <div class="tbl"><table class="stock stack"><thead><tr><th>Status</th><th>Location</th><th>Part</th><th>Where it's kept</th><th style="text-align:center">On hand</th><th style="text-align:right">Reorder at</th><th>Last change</th><th></th></tr></thead><tbody>
+  ${rows.map(it=>{const [sk,sl]=statusOf(it);const p=pById(it.part);const who=it.by&&names[it.by]?(names[it.by].name||"Someone"):"";
+    const conf=state.confirmDel===it.id;
+    return `<tr><td><span class="pill ${sk}">${sl}</span></td>
+    <td>${esc(locLabel(it.loc))}</td>
+    <td>${p?`<a href="#pt-${p.id}">${esc(p.n)}</a>`:"Unknown part"}${it.desc?`<div class="sub">${esc(it.desc)}</div>`:""}${sk!=="ok"&&p?`<div class="part shop">${storeLinks(it.desc||p.q)}</div>`:""}</td>
+    <td><div class="where">${thumb(it)}<span>${esc(it.bin||"")}</span></div></td>
+    <td><div class="qty">${canEdit?`<button class="qbtn" data-act="dec" data-id="${it.id}" aria-label="Use one">−</button>`:""}<b>${qtyOf(it)}</b>${canEdit?`<button class="qbtn" data-act="inc" data-id="${it.id}" aria-label="Add one">+</button>`:""}</div></td>
+    <td class="num">${it.min||0}</td>
+    <td class="sub">${it.at?esc(fmtDate(it.at)):""}${who?` · ${esc(who)}`:""}</td>
+    <td class="acts">${canEdit?(conf?`<button class="btn small danger" data-act="yesdel" data-id="${it.id}">Confirm delete</button><button class="btn small" data-act="nodel" data-id="${it.id}">Keep</button>`:`<button class="btn small" data-act="edit" data-id="${it.id}">Edit</button><button class="btn small" data-act="del" data-id="${it.id}">Delete</button>`):""}</td></tr>`}).join("")}
+  </tbody></table></div>`;
+}
+function drawPartStock(pid){
+  const box=document.getElementById("pstock");if(!box)return;
+  if(INVSTATE==="off"){box.innerHTML=`<p class="hint">Stock counts appear on the published page when you're signed in.</p>`;return}
+  if(INVSTATE==="loading"){box.innerHTML=`<p class="hint">Loading stock…</p>`;return}
+  const rows=INV.filter(it=>it.part===pid);
+  box.innerHTML=(rows.length?`<div class="tbl"><table class="stack"><thead><tr><th>Status</th><th>Location</th><th>Exact part</th><th>Where it's kept</th><th style="text-align:right">On hand</th></tr></thead><tbody>${rows.map(it=>{const [sk,sl]=statusOf(it);return `<tr><td><span class="pill ${sk}">${sl}</span></td><td>${esc(locLabel(it.loc))}</td><td>${esc(it.desc||"")}</td><td><div class="where">${thumb(it)}<span>${esc(it.bin||"")}</span></div></td><td class="num">${qtyOf(it)}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="hint">None of this part is recorded in stock.</p>`)
+   +`<p><button class="linkbtn" id="gostock">Manage this part in Stock →</button></p>`;
+  box.querySelector("#gostock").onclick=()=>{state.ip=pid;state.iloc="";state.ilow=false;location.hash="stock"};
+}
+
+// favorite schools: saved per signed-in person (data/users/<id>/prefs), or in this browser when that isn't possible
+const FAVKEY="fav-schools";
+let FAVS=new Set(),FAVBASE=[],FAVOPS=new Map(),FAVMODE="loading",FAVREF=null,FAVREADY=false,FAVSAVING=false,FAVERR="";
+function localFavs(){try{const a=JSON.parse(localStorage.getItem(FAVKEY));return Array.isArray(a)?a:[]}catch(e){return[]}}
+function storeLocalFavs(){try{localStorage.setItem(FAVKEY,JSON.stringify([...FAVS]));FAVERR=""}catch(e){FAVERR="nostore"}}
+function applyFavs(){const s=new Set(FAVBASE);for(const [id,on] of FAVOPS){if(on)s.add(id);else s.delete(id)}FAVS=s}
+function favsLocal(){
+  FAVMODE="local";FAVBASE=[...new Set([...localFavs(),...FAVBASE])];applyFavs();FAVBASE=[...FAVS];FAVOPS.clear();
+  storeLocalFavs();refreshFavs();
+}
+function initFavs(){
+  if(!DB||!ME)return favsLocal();
+  try{FAVREF=DB.doc("data/users/"+ME+"/prefs")}catch(e){return favsLocal()}
+  FAVMODE="account";
+  const timer=setTimeout(()=>{if(!FAVREADY&&FAVMODE==="account"){FAVERR="slow";refreshFavs()}},10000);
+  FAVREF.onSnapshot(s=>{
+    if(FAVMODE!=="account")return;
+    if(!(s.metadata&&s.metadata.fromCache)){FAVREADY=true;clearTimeout(timer);if(FAVERR==="slow")FAVERR=""}
+    const d=s.exists?s.data():null;
+    if(!FAVSAVING)FAVBASE=d&&Array.isArray(d.favs)?d.favs:[];
+    applyFavs();refreshFavs();saveFavs();
+  },()=>{clearTimeout(timer);favsLocal()});
+}
+async function saveFavs(){
+  // one write at a time, and never before the saved list has arrived
+  if(FAVMODE!=="account"||!FAVREADY||FAVSAVING||!FAVOPS.size)return;
+  FAVSAVING=true;const sent=new Map(FAVOPS),list=[...FAVS];
+  try{await FAVREF.set({favs:list})}
+  catch(e){FAVSAVING=false;if(e&&e.code==="invalid_argument")return favsLocal();FAVERR="save";return refreshFavs()}
+  FAVSAVING=false;FAVERR="";FAVBASE=list;
+  for(const [id,on] of sent)if(FAVOPS.get(id)===on)FAVOPS.delete(id);
+  applyFavs();refreshFavs();saveFavs();
+}
+function toggleFav(id){
+  FAVOPS.set(id,!FAVS.has(id));applyFavs();
+  if(FAVMODE==="local"){FAVBASE=[...FAVS];FAVOPS.clear();storeLocalFavs()}else saveFavs();
+  refreshFavs();
+}
+function favNote(){
+  if(FAVERR==="save")return "Your last change couldn't be saved yet. Tap a star again to retry.";
+  if(FAVERR==="slow")return "Your saved schools can't be reached right now. This list may be incomplete.";
+  if(FAVERR==="nostore")return "This browser won't save favorites, so they'll be gone when you close the page.";
+  if(FAVMODE==="loading")return "Loading your saved schools…";
+  if(FAVMODE==="local")return "Favorites are saved in this browser only.";
+  return "";
+}
+function favButton(id,wide){
+  const on=FAVS.has(id),label=on?"Remove from My Schools":"Add to My Schools";
+  return wide?`<button class="btn favwide" data-fav="${esc(id)}" data-wide aria-pressed="${on}">${on?"★ In My Schools":"☆ Add to My Schools"}</button>`
+    :`<button class="fav" data-fav="${esc(id)}" aria-pressed="${on}" aria-label="${label}" title="${label}">${on?"★":"☆"}</button>`;
+}
+function refreshFavs(){
+  const h=location.hash.slice(1);
+  if(h==="myschools"&&document.getElementById("sres"))drawMySchools();
+  document.querySelectorAll("[data-fav]").forEach(b=>{
+    const on=FAVS.has(b.dataset.fav);b.setAttribute("aria-pressed",on);
+    if(b.hasAttribute("data-wide"))b.textContent=on?"★ In My Schools":"☆ Add to My Schools";
+    else{b.textContent=on?"★":"☆";const l=on?"Remove from My Schools":"Add to My Schools";b.setAttribute("aria-label",l);b.title=l}
+  });
+  const n=document.getElementById("favn");if(n)n.textContent=FAVS.size;
+  const note=document.getElementById("favnote");if(note)note.textContent=favNote();
+}
+const segHtml=cur=>`<div class="seg" role="group" aria-label="Which schools"><button data-seg="schools" aria-pressed="${cur==="schools"}">All schools</button><button data-seg="myschools" aria-pressed="${cur==="myschools"}">★ My Schools <b id="favn">${FAVS.size}</b></button></div>`;
+const schoolList=r=>r.length?`<ul class="tbl slist">${r.map(s=>`<li><a href="#s-${esc(s.id)}">${esc(s.n)}</a>${favButton(s.id)}</li>`).join("")}</ul>`:"";
+function schoolClicks(){
+  V.addEventListener("click",e=>{
+    const seg=e.target.closest("[data-seg]");if(seg)location.hash=seg.dataset.seg;
+  });
+}
+function drawMySchools(){
+  const box=V.querySelector("#sres");if(!box)return;
+  const r=SCHOOLS.filter(s=>FAVS.has(s.id));
+  box.innerHTML=r.length?schoolList(r)
+    :FAVMODE==="loading"?""
+    :`<div class="empty"><p>No schools saved yet. Open All schools and tap the ☆ next to a building to add it here.</p><p><button class="btn" data-seg="schools">Browse all schools</button></p></div>`;
+}
+function renderMySchools(){
+  tabs("schools");state.sback="myschools";
+  V.innerHTML=`${segHtml("myschools")}<p class="hint" id="favnote">${esc(favNote())}</p><div id="sres"></div>`;
+  schoolClicks();drawMySchools();
+}
+
+function renderSchools(){
+  tabs("schools");state.sback="schools";
+  V.innerHTML=`${segHtml("schools")}<div class="search"><input id="sq" type="search" placeholder="Search a school name or building ID, like P.S. 1 or K001" value="${esc(state.sq)}" aria-label="Search schools">
+  <select id="sb" aria-label="Borough"><option value="">All boroughs</option>${Object.entries(BORO).map(([k,v])=>`<option value="${k}" ${state.sb===k?"selected":""}>${v}</option>`).join("")}</select></div>
+  <p class="hint" id="favnote">${esc(favNote())}</p>
+  <div id="sres"></div>`;
+  const draw=()=>{
+    const q=state.sq.trim().toLowerCase();
+    let r=SCHOOLS.filter(s=>(!state.sb||s.b===state.sb)&&(!q||(s.n+" "+s.id).toLowerCase().includes(q)));
+    V.querySelector("#sres").innerHTML=r.length?`${schoolList(r.slice(0,200))}${r.length>200?`<p class="hint">Showing the first 200. Search to find others.</p>`:""}`:`<p class="hint">No schools match that search.</p>`;
+  };
+  V.querySelector("#sq").addEventListener("input",e=>{state.sq=e.target.value;draw()});
+  V.querySelector("#sb").addEventListener("change",e=>{state.sb=e.target.value;draw()});
+  schoolClicks();
+  draw();
+}
+
+function renderSchool(id){
+  tabs("schools");
+  const s=SCHOOLS.find(x=>x.id===id);if(!s){location.hash="schools";return}
+  const typical=["flushometer-toilet","sensor-flushometer","urinal-flush-valve","metering-faucet","sensor-faucet","sink-drain","drinking-fountain","showerhead"];
+  const back=state.sback==="myschools"?"myschools":"schools";
+  V.innerHTML=`<button class="back" id="bk">&larr; ${back==="myschools"?"My Schools":"All schools"}</button>
+  <div class="ghead"><span class="chip tag">${esc(s.id)} · ${BORO[s.b]||s.b} · District ${esc(s.d)}</span><h2>${esc(s.n)}</h2>${favButton(s.id,true)}</div>
+  <div class="stats"><div class="stat"><b>${s.br}</b><span>Student bathrooms</span></div><div class="stat"><b>${s.o==="Y"?"Yes":"No"}</b><span>Open all day</span></div><div class="stat"><b>${s.s==="Y"?"Yes":"No"}</b><span>Shared between schools</span></div></div>
+  <p class="note">Counts are from the 2016–17 Local Law 60 report and may have changed. The city doesn't publish a fixture-by-fixture inventory, so the guides below cover what NYC school student restrooms typically have. Check the building's own records or the custodian engineer for exact fixtures.</p>
+  <section><h2 class="sec">Repair guides for this building's restrooms</h2><div class="grid">${typical.map(gById).map(g=>`<button class="card" data-g="${g.id}"><h3>${esc(g.name)}</h3><p>${esc(g.blurb)}</p></button>`).join("")}</div></section>`;
+  V.querySelector("#bk").onclick=()=>{location.hash=back};
+  window.scrollTo(0,0);
+}
+
+function renderModels(){
+  tabs("models");
+  const types=[...new Set(MODELS.map(m=>m[1]))].sort();
+  V.innerHTML=`<div class="search"><input id="mq" type="search" placeholder="Search a brand or model number, like Sloan, TOTO or 8111" value="${esc(state.mq)}" aria-label="Search models">
+  <select id="mt" aria-label="Fixture type"><option value="">All commercial types</option>${types.map(t=>`<option ${state.mt===t?"selected":""}>${esc(t)}</option>`).join("")}</select></div>
+  <p class="hint">Commercial toilets, urinals and metering faucets certified to the U.S. Department of Energy. Read the brand and model off the fixture (usually on the valve body, the china behind the seat, or under the faucet), find it here and open its repair guide.</p>
+  <div id="mres"></div>`;
+  const draw=()=>{
+    const ws=state.mq.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const r=MODELS.filter(m=>(!state.mt||m[1]===state.mt)&&ws.every(w=>(m[0]+" "+m[2]+" "+m[3]).toLowerCase().includes(w)));
+    const unit=t=>t==="Metering Faucets"?"gal/cycle":"gpf";
+    V.querySelector("#mres").innerHTML=`<h2 class="sec">${r.length.toLocaleString()} models</h2>
+    <div class="tbl"><table class="stack"><thead><tr><th>Brand</th><th>Type</th><th>Basic model</th><th>Individual model</th><th style="text-align:right">Max water use</th><th>Repair guide</th></tr></thead><tbody>
+    ${r.slice(0,200).map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td><td class="mono">${esc(m[2])}</td><td class="mono">${esc(m[3])}</td><td class="num">${m[4]} ${unit(m[1])}</td><td>${(GMAP[m[1]]||[]).map(id=>`<button class="linkbtn" data-g="${id}">${esc(gById(id).name.replace(/ \(.*\)/,""))}</button>`).join("<br>")}</td></tr>`).join("")}
+    </tbody></table></div>${r.length>200?`<p class="hint">Showing the first 200. Add a model number to narrow it down.</p>`:""}`;
+  };
+  V.querySelector("#mq").addEventListener("input",e=>{state.mq=e.target.value;draw()});
+  V.querySelector("#mt").addEventListener("change",e=>{state.mt=e.target.value;draw()});
+  draw();
+}
+
+function onViewClick(e){
+  const f=e.target.closest("[data-fav]");if(f){toggleFav(f.dataset.fav);return}
+  const b=e.target.closest("[data-g]");if(!b)return;
+  const p=b.dataset.p;location.hash="g-"+b.dataset.g+(p!=null?"-p"+p:"");
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.view==="fixtures"?"":b.dataset.view});
+
+function freshView(){
+  // new view node per route so per-view listeners never stack
+  const nv=V.cloneNode(false);V.replaceWith(nv);V=nv;
+  V.addEventListener("click",onViewClick);
+}
+async function route(){
+  const h=location.hash.slice(1);
+  freshView();
+  if(!SCHOOLS&&!h){renderFixtures();await loadData();updateHud();return}
+  await loadData();
+  if(location.hash.slice(1)!==h)return;
+  render(h);
+}
+function render(h){
+  const m=h.match(/^g-(.+?)(?:-p(\d+))?$/);
+  if(m)return renderGuide(m[1],m[2]!=null?+m[2]:null);
+  if(h==="stock")return renderStock();
+  if(h==="parts")return renderParts();
+  if(h.startsWith("pt-"))return renderPart(h.slice(3));
+  if(h==="schools")return renderSchools();
+  if(h==="myschools")return renderMySchools();
+  if(h.startsWith("s-"))return renderSchool(h.slice(2));
+  if(h==="models")return renderModels();
+  renderFixtures();
+}
+// photo viewer
+const LB=document.getElementById("lightbox");
+function closeLB(){LB.hidden=true;document.getElementById("lb-img").removeAttribute("src");if(closeLB.from)closeLB.from.focus()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-photo]");
+  if(b&&isAssetId(b.dataset.photo)){document.getElementById("lb-img").src=photoSrc(b.dataset.photo);closeLB.from=b;LB.hidden=false;document.getElementById("lb-close").focus();return}
+  if(!LB.hidden&&(e.target===LB||e.target.id==="lb-close"))closeLB();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!LB.hidden)closeLB()});
+// a photo that can't load (deleted, or not served to this viewer) shows a placeholder
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("thumb")){const b=t.closest(".thumbbtn");if(b){b.outerHTML='<span class="nophoto" title="Photo not available">No photo</span>'}}},true);
+
+// label each table cell with its column heading, for the stacked phone layout
+function labelCells(){
+  document.querySelectorAll("table.stack").forEach(t=>{
+    const heads=[...t.querySelectorAll("thead th")].map(th=>th.textContent.trim());
+    t.querySelectorAll("tbody tr").forEach(tr=>{let i=0;for(const td of tr.children){if(!td.hasAttribute("data-l"))td.setAttribute("data-l",heads[i]||"");i+=td.colSpan||1}});
+  });
+}
+new MutationObserver(labelCells).observe(document.getElementById("view").parentNode,{childList:true,subtree:true});
+
+window.addEventListener("hashchange",route);
+route();
+initDb();
+</script>
+
+</body>
+</html>
